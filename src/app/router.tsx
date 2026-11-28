@@ -15,6 +15,7 @@ import ProductDetailPage from '../pages/ProductDetailPage';
 import FavoritesPage from '../pages/FavoritesPage';
 import OrderDetailPage from '../pages/OrderDetailPage';
 import PolicyPage from '../pages/PolicyPage';
+import AboutPage from '../pages/AboutPage';
 import ForgotPasswordPage from '../pages/ForgotPasswordPage';
 import SocialAuthPage from '../pages/SocialAuthPage';
 
@@ -42,7 +43,10 @@ const router = createBrowserRouter([
                 path: '/chinh-sach',
                 element: <PolicyPage />,
             },
-
+            {
+                path: '/gioi-thieu',
+                element: <AboutPage />,
+            },
             {
                 path: '/login',
                 element: <LoginPage />,
