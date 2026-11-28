@@ -7,6 +7,7 @@ import { getErrorMessage } from '../../libs/apiClient'
 import { orderService } from '../../libs/services'
 import type { Order, PaymentMethod } from '../../libs/types'
 import { WARRANTY_DAYS } from '../../libs/warranty'
+import '../../styles/checkout-item.css'
 
 const wait = (ms: number) => new Promise((resolve) => window.setTimeout(resolve, ms))
 
@@ -91,14 +92,41 @@ export function CheckoutPage() {
                             <h2 className="section-title">
                                 Sản phẩm ({checkoutItems.length})
                             </h2>
-                            {checkoutItems.map((item) => (
-                                <div className="checkout-product-item" key={item.id}>
-                                    <span>{item.title}</span>
-                                    <strong className="checkout-product-price">
-                                        {(item.salePrice ?? item.price).toLocaleString('vi-VN')} đ
-                                    </strong>
-                                </div>
-                            ))}
+                            {checkoutItems.map((item) => {
+                                const hasDiscount = item.salePrice !== undefined && item.salePrice < item.price
+                                const discountPercent = hasDiscount ? Math.round(((item.price - item.salePrice!) / item.price) * 100) : 0
+                                return (
+                                    <div className="cart-item cart-item--checkout" key={item.id}>
+                                        <div className="cart-item__thumb-link">
+                                            {item.thumbnail ? (
+                                                <img src={item.thumbnail} alt={item.title} className="item-img" loading="lazy" />
+                                            ) : (
+                                                <div className="checkout-thumb-empty" aria-hidden="true">Chưa có ảnh</div>
+                                            )}
+                                            {hasDiscount && <span className="cart-item__discount-badge">-{discountPercent}%</span>}
+                                        </div>
+
+                                        <div className="item-info">
+                                            <div className="item-header-row">
+                                                <h3 className="item-name">{item.title}</h3>
+                                            </div>
+                                            <div className="item-provider">
+                                                Cung cấp bởi <span>SourceCodeTST</span>
+                                            </div>
+                                            <div className="item-price-group">
+                                                {hasDiscount ? (
+                                                    <>
+                                                        <span className="item-price-sale">{item.salePrice!.toLocaleString('vi-VN')} đ</span>
+                                                        <span className="item-price-original">{item.price.toLocaleString('vi-VN')} đ</span>
+                                                    </>
+                                                ) : (
+                                                    <span className="item-price">{item.price.toLocaleString('vi-VN')} đ</span>
+                                                )}
+                                            </div>
+                                        </div>
+                                    </div>
+                                )
+                            })}
                         </section>
 
                         <section className="checkout-section">
