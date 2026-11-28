@@ -17,6 +17,7 @@ import OrderDetailPage from '../pages/OrderDetailPage';
 import PolicyPage from '../pages/PolicyPage';
 import ForgotPasswordPage from '../pages/ForgotPasswordPage';
 import SocialAuthPage from '../pages/SocialAuthPage';
+import ContactPage from '../pages/ContactPage';
 
 const router = createBrowserRouter([
     {
@@ -41,6 +42,10 @@ const router = createBrowserRouter([
             {
                 path: '/chinh-sach',
                 element: <PolicyPage />,
+            },
+            {
+                path: '/lien-he',
+                element: <ContactPage />,
             },
 
             {

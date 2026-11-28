@@ -13,6 +13,7 @@ import {
     DAY_MS, WARRANTY_DAYS, WARRANTY_DESC_MAX, WARRANTY_DESC_MIN, WARRANTY_TYPES,
 } from '../libs/warranty'
 import { createZip } from './zip'
+import { validateAvatar } from '../libs/avatar'
 
 const LATENCY_MS = 300
 export const PAY_DELAY_MS = 2500
@@ -119,6 +120,7 @@ interface PublicUser {
     createdAt: string
     providers: AuthProvider[]
     hasPassword: boolean
+    avatar: string | null
 }
 
 function publicUser(user: SeedUser): PublicUser {
@@ -130,6 +132,7 @@ function publicUser(user: SeedUser): PublicUser {
         createdAt: user.createdAt,
         providers: user.providers && user.providers.length > 0 ? user.providers : ['password'],
         hasPassword: user.hasPassword !== false,
+        avatar: user.avatar ?? null,
     }
 }
 
@@ -608,6 +611,17 @@ add('PUT', '/users/me', async ({ token, body }) => {
     user.fullName = normalizeFullName(String(input.fullName))
     saveDb(db)
     return success(publicUser(user), 200, 'Profile updated')
+})
+
+add('PUT', '/users/me/avatar', async ({ token, body }) => {
+    const db = loadDb()
+    const user = requireUser(db, token)
+    const input = bodyObject(body)
+    const avatar = input.avatar === null ? null : String(input.avatar ?? '')
+    assertValid(validateAvatar(avatar))
+    user.avatar = avatar
+    saveDb(db)
+    return success(publicUser(user), 200, 'Avatar updated')
 })
 
 add('PUT', '/users/me/password', async ({ token, body }) => {

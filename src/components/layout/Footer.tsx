@@ -58,6 +58,7 @@ function Footer() {
                     <Link to="/chinh-sach#mua-va-tai">Mua một lần, tải nhiều lần</Link>
                     <Link to="/chinh-sach#bao-hanh">Chính sách bảo hành</Link>
                     <Link to="/chinh-sach#huong-dan-cai-dat">Hướng dẫn cài đặt</Link>
+                    <Link to="/lien-he">Liên hệ hỗ trợ</Link>
                 </div>
 
                 <div className="footer-column">
