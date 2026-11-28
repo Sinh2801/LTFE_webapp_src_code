@@ -6,6 +6,7 @@ import { setUser, updateProfile } from '../../app/slices/authSlice'
 import { useToast } from '../common/Toast'
 import { formatDate } from '../../libs/format'
 import { normalizeFullName, validateFullName } from '../../libs/validation'
+import AvatarPicker from './AvatarPicker'
 
 function InfoTab() {
     const dispatch = useAppDispatch()
@@ -37,6 +38,11 @@ function InfoTab() {
 
     return (
         <div className="acct-grid">
+            <section className="acct-card acct-card--wide">
+                <h2>Ảnh đại diện</h2>
+                <AvatarPicker />
+            </section>
+
             <form className="acct-card" onSubmit={save} noValidate>
                 <h2>Thông tin cá nhân</h2>
                 <label className="acct-field">
