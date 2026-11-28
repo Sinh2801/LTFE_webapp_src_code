@@ -4803,3 +4803,398 @@
         height: 18px;
     }
 }
+
+.about-page {
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 28px 24px 72px;
+}
+
+/* Eyebrow & chữ nhấn gradient đồng bộ trang chủ */
+.about-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text-muted);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.about-eyebrow::before {
+    content: '';
+    width: 16px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--brand-coral);
+}
+
+.about-eyebrow--light {
+    color: #cbd5e1;
+}
+
+.about-accent {
+    color: var(--brand-coral);
+    background: linear-gradient(100deg, #ff9b21 0%, #fc734d 45%, #ff5e32 75%, #ff9b21 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Hero Banner */
+.about-hero {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(42px, 6vw, 72px) clamp(24px, 5vw, 64px);
+    border-radius: 24px;
+    background:
+            radial-gradient(circle at 85% 20%, rgba(252, 115, 77, 0.22) 0%, transparent 45%),
+            radial-gradient(circle at 12% 85%, rgba(22, 117, 236, 0.32) 0%, transparent 50%),
+            linear-gradient(135deg, #07152b 0%, #0d2244 55%, #081224 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    box-shadow: 0 18px 40px rgba(7, 21, 43, 0.22);
+}
+
+.about-hero__inner {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+}
+
+.about-hero__title {
+    margin: 14px 0 16px;
+    color: #ffffff;
+    font-size: clamp(2rem, 3.8vw, 3.1rem);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+}
+
+.about-hero__desc {
+    max-width: 640px;
+    margin: 0;
+    color: #cbd5e1;
+    font-size: clamp(0.96rem, 1.25vw, 1.08rem);
+    line-height: 1.65;
+}
+
+.about-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+/* Nút bấm riêng của trang About */
+.about-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 0 24px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.about-btn:hover {
+    transform: translateY(-2px);
+}
+
+.about-btn--coral {
+    background: linear-gradient(135deg, #fc734d 0%, #ff5e32 100%);
+    color: #ffffff;
+    box-shadow: 0 8px 22px rgba(252, 115, 77, 0.35);
+}
+
+.about-btn--coral:hover {
+    box-shadow: 0 12px 26px rgba(252, 115, 77, 0.5);
+}
+
+.about-btn--ghost {
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    backdrop-filter: blur(8px);
+}
+
+.about-btn--ghost:hover {
+    border-color: rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.14);
+}
+
+/* Khối số liệu nổi bật */
+.about-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.about-stat-card {
+    padding: 24px 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    background: var(--surface);
+    text-align: center;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.about-stat-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--brand-blue-border);
+}
+
+.about-stat-card__value {
+    color: var(--brand-blue);
+    font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.about-stat-card__label {
+    margin-top: 6px;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    font-weight: 500;
+}
+
+/* Các section nội dung */
+.about-section {
+    margin-top: 64px;
+}
+
+.about-heading {
+    margin-bottom: 28px;
+}
+
+.about-heading--center {
+    max-width: 680px;
+    margin: 0 auto 32px;
+    text-align: center;
+}
+
+.about-heading h2 {
+    margin: 8px 0 0;
+    color: var(--brand-dark);
+    font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+}
+
+.about-heading__sub {
+    margin: 10px 0 0;
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    line-height: 1.6;
+}
+
+/* Giá trị cốt lõi */
+.about-values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.about-value-card {
+    padding: 28px 24px;
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: 0 4px 18px rgb(15 23 42 / 4%);
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.about-value-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--brand-blue-border);
+    box-shadow: var(--card-shadow);
+}
+
+.about-value-card__icon {
+    display: inline-grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border-radius: 14px;
+    background: var(--brand-blue-soft);
+    color: var(--brand-blue);
+    margin-bottom: 18px;
+}
+
+.about-value-card__icon svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.about-value-card h3 {
+    margin: 0 0 10px;
+    color: var(--brand-dark);
+    font-size: 1.12rem;
+    font-weight: 700;
+}
+
+.about-value-card p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    line-height: 1.65;
+}
+
+/* Quy trình hoạt động */
+.about-process {
+    padding: clamp(28px, 4vw, 48px);
+    border: 1px solid var(--border-color);
+    border-radius: 22px;
+    background: var(--surface);
+    box-shadow: var(--card-shadow);
+}
+
+.about-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.about-step-card {
+    padding: 24px 22px;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    background: var(--surface-muted);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.about-step-card:hover {
+    border-color: var(--brand-coral);
+    transform: translateY(-2px);
+}
+
+.about-step-card__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 10px;
+    background: var(--brand-coral-soft);
+    color: var(--brand-coral);
+    font-size: 0.95rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+[data-theme='dark'] .about-step-card__num {
+    background: rgba(252, 115, 77, 0.16);
+}
+
+.about-step-card h3 {
+    margin: 0 0 8px;
+    color: var(--brand-dark);
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.about-step-card p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* CTA cuối trang */
+.about-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    margin-top: 64px;
+    padding: clamp(28px, 4vw, 44px) clamp(24px, 4vw, 48px);
+    border-radius: 22px;
+    background:
+            radial-gradient(circle at 95% 50%, rgba(252, 115, 77, 0.25) 0%, transparent 45%),
+            linear-gradient(125deg, #07152b 0%, #0b2452 100%);
+    color: #ffffff;
+}
+
+.about-cta__content {
+    max-width: 640px;
+}
+
+.about-cta__content h2 {
+    margin: 10px 0 8px;
+    color: #ffffff;
+    font-size: clamp(1.4rem, 2.4vw, 1.95rem);
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.about-cta__content p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 0.94rem;
+    line-height: 1.6;
+}
+
+.about-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+    .about-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-values-grid,
+    .about-steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-cta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 600px) {
+    .about-page {
+        padding: 18px 16px 52px;
+    }
+
+    .about-hero {
+        border-radius: 18px;
+    }
+
+    .about-stats {
+        gap: 12px;
+    }
+
+    .about-stat-card {
+        padding: 18px 14px;
+    }
+
+    .about-section,
+    .about-cta {
+        margin-top: 44px;
+    }
+}
