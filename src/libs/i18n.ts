@@ -1,0 +1,162 @@
+import { usePreferences } from '../hooks/usePreferences'
+
+export const dict = {
+    vi: {
+        nav_home: 'Trang chủ',
+        nav_products: 'Sản phẩm',
+        nav_policy: 'Chính sách',
+        nav_about: 'Giới thiệu',
+        nav_contact: 'Liên hệ',
+        search_placeholder: 'Tìm kiếm',
+        search_aria: 'Tìm kiếm mã nguồn',
+        fav_tooltip: 'Sản phẩm yêu thích',
+        cart_tooltip: 'Giỏ hàng',
+        profile_tooltip: 'Tài khoản',
+        login: 'Đăng nhập',
+        logout: 'Đăng xuất',
+        lang_picker: 'Chọn ngôn ngữ',
+        theme_light: 'Bật giao diện sáng',
+        theme_dark: 'Bật giao diện tối',
+
+        bc_home: 'Trang chủ',
+        bc_products: 'Sản phẩm',
+        bc_cart: 'Giỏ hàng',
+        bc_checkout: 'Thanh toán',
+        bc_favorites: 'Mã nguồn yêu thích',
+        bc_profile: 'Tài khoản',
+        bc_orders: 'Chi tiết đơn hàng',
+        bc_policy: 'Chính sách',
+        bc_product_detail: 'Chi tiết sản phẩm',
+        bc_page: 'Trang',
+
+        footer_slogan: 'Sàn thương mại trực tuyến cung cấp mã nguồn website, ứng dụng di động và đồ án chất lượng cao, đã được kiểm duyệt nghiêm ngặt.',
+        footer_email: 'Email:',
+        footer_hotline: 'Hotline:',
+        footer_address: 'Địa chỉ:',
+        footer_support: 'Hỗ trợ:',
+        footer_support_time: '08:00 - 21:00 (T2 - CN)',
+        footer_address_val: 'TP. Hồ Chí Minh, Việt Nam',
+
+        footer_col_categories: 'Danh mục mã nguồn',
+        footer_cat_all: 'Tất cả mã nguồn',
+        footer_cat_web: 'Mã nguồn Website',
+        footer_cat_mobile: 'Ứng dụng di động',
+        footer_cat_desktop: 'Ứng dụng máy tính',
+        footer_cat_game: 'Mã nguồn Game',
+        footer_cat_ai: 'AI & Machine Learning',
+        footer_cat_crm: 'Quản trị & CRM',
+
+        footer_col_services: 'Dịch vụ & Tiện ích',
+        footer_srv_newest: 'Mã nguồn mới nhất',
+        footer_srv_rating: 'Đánh giá cao nhất',
+        footer_srv_fav: 'Mã nguồn yêu thích',
+        footer_srv_cart: 'Giỏ hàng của bạn',
+        footer_srv_history: 'Lịch sử & Tải mã nguồn',
+
+        footer_col_support: 'Quy trình & Hỗ trợ',
+        footer_sup_steps: 'Mua trong 3 bước',
+        footer_sup_reviews: 'Đánh giá khách hàng',
+        footer_sup_news: 'Góc công nghệ',
+        footer_sup_policy_download: 'Mua một lần, tải nhiều lần',
+        footer_sup_policy_warranty: 'Chính sách bảo hành',
+        footer_sup_policy_guide: 'Hướng dẫn cài đặt',
+
+        footer_col_newsletter: 'Đăng ký nhận tin',
+        footer_newsletter_desc: 'Nhận thông báo mã nguồn mới và mã giảm giá hàng tuần sớm nhất.',
+        footer_newsletter_placeholder: 'Nhập email của bạn...',
+        footer_newsletter_btn: 'Đăng ký',
+        footer_newsletter_success: 'Cảm ơn bạn đã đăng ký nhận tin!',
+        footer_payment_title: 'Phương thức thanh toán:',
+        footer_pay_qr: 'Chuyển khoản QR',
+        footer_pay_card: 'Visa / Master',
+
+        footer_copyright: '© 2026 SourceCodeTST. Toàn bộ bản quyền được bảo lưu.',
+        footer_privacy: 'Bảo mật thông tin',
+        footer_terms: 'Điều khoản dịch vụ',
+        footer_refund: 'Chính sách hoàn tiền',
+    },
+    en: {
+        nav_home: 'Home',
+        nav_products: 'Products',
+        nav_policy: 'Policies',
+        nav_about: 'About',
+        nav_contact: 'Contact',
+        search_placeholder: 'Search',
+        search_aria: 'Search source code',
+        fav_tooltip: 'Favorite items',
+        cart_tooltip: 'Cart',
+        profile_tooltip: 'Account',
+        login: 'Login',
+        logout: 'Logout',
+        lang_picker: 'Choose language',
+        theme_light: 'Switch to light mode',
+        theme_dark: 'Switch to dark mode',
+
+        bc_home: 'Home',
+        bc_products: 'Products',
+        bc_cart: 'Cart',
+        bc_checkout: 'Checkout',
+        bc_favorites: 'Favorite items',
+        bc_profile: 'Account',
+        bc_orders: 'Order Detail',
+        bc_policy: 'Policies',
+        bc_product_detail: 'Product Detail',
+        bc_page: 'Page',
+
+        footer_slogan: 'Online marketplace for high-quality, verified website, mobile application, and student capstone source codes.',
+        footer_email: 'Email:',
+        footer_hotline: 'Hotline:',
+        footer_address: 'Address:',
+        footer_support: 'Support:',
+        footer_support_time: '08:00 - 21:00 (Mon - Sun)',
+        footer_address_val: 'Ho Chi Minh City, Vietnam',
+
+        footer_col_categories: 'Categories',
+        footer_cat_all: 'All Source Codes',
+        footer_cat_web: 'Websites',
+        footer_cat_mobile: 'Mobile Apps',
+        footer_cat_desktop: 'Desktop Apps',
+        footer_cat_game: 'Games',
+        footer_cat_ai: 'AI & Machine Learning',
+        footer_cat_crm: 'Management & CRM',
+
+        footer_col_services: 'Services & Utilities',
+        footer_srv_newest: 'Newest Releases',
+        footer_srv_rating: 'Top Rated',
+        footer_srv_fav: 'Saved Favorites',
+        footer_srv_cart: 'Your Shopping Cart',
+        footer_srv_history: 'Order History & Downloads',
+
+        footer_col_support: 'Process & Support',
+        footer_sup_steps: 'Buy in 3 steps',
+        footer_sup_reviews: 'Customer Reviews',
+        footer_sup_news: 'Tech Corner',
+        footer_sup_policy_download: 'Buy once, download anytime',
+        footer_sup_policy_warranty: 'Warranty Policy',
+        footer_sup_policy_guide: 'Installation Guide',
+
+        footer_col_newsletter: 'Newsletter',
+        footer_newsletter_desc: 'Subscribe to get early notifications for new source codes and weekly discounts.',
+        footer_newsletter_placeholder: 'Enter your email...',
+        footer_newsletter_btn: 'Subscribe',
+        footer_newsletter_success: 'Thank you for subscribing to our newsletter!',
+        footer_payment_title: 'Payment Methods:',
+        footer_pay_qr: 'QR Bank Transfer',
+        footer_pay_card: 'Visa / Master',
+
+        footer_copyright: '© 2026 SourceCodeTST. All rights reserved.',
+        footer_privacy: 'Privacy Policy',
+        footer_terms: 'Terms of Service',
+        footer_refund: 'Refund Policy',
+    }
+}
+
+export type TranslationKey = keyof typeof dict['vi']
+
+export function useTranslation() {
+    const { language } = usePreferences()
+    const t = (key: TranslationKey): string => {
+        return dict[language]?.[key] ?? dict.vi[key] ?? key
+    }
+    return { t, language }
+}
