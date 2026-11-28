@@ -1,9 +1,10 @@
-import { useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { useAppDispatch, useAppSelector } from '../../app/hook'
-import { signOut } from '../../app/slices/authSlice'
+import { useAppSelector } from '../../app/hook'
 import sourceCodeLogo from '../../assets/sourcecode-logo.png'
 import { preferences, usePreferences } from '../../hooks/usePreferences'
+import AccountDrawer from './AccountDrawer'
+import UserAvatar from '../common/UserAvatar'
 
 function LanguageFlag({ language }: { language: 'vi' | 'en' }) {
     if (language === 'vi') {
@@ -27,24 +28,24 @@ function LanguageFlag({ language }: { language: 'vi' | 'en' }) {
 }
 
 function Header() {
-    const dispatch = useAppDispatch()
     const navigate = useNavigate()
     const location = useLocation()
     const user = useAppSelector((state) => state.auth.user)
     const cartCount = useAppSelector((state) => state.cart.items.length)
     const { language, theme } = usePreferences()
     const [languageOpen, setLanguageOpen] = useState(false)
+    const [drawerOpen, setDrawerOpen] = useState(false)
     const darkMode = theme === 'dark'
+    const closeDrawer = useCallback(() => setDrawerOpen(false), [])
+
+    useEffect(() => {
+        setDrawerOpen(false)
+    }, [location.pathname, location.search])
 
     function handleSearch(event: FormEvent<HTMLFormElement>) {
         event.preventDefault()
         const query = String(new FormData(event.currentTarget).get('q') ?? '').trim()
         navigate(query ? `/products?q=${encodeURIComponent(query)}` : '/products')
-    }
-
-    async function handleSignOut() {
-        await dispatch(signOut())
-        navigate('/')
     }
 
     return (
@@ -60,7 +61,7 @@ function Header() {
                     <NavLink to="/products" className={({ isActive }) => isActive ? 'active' : undefined}>Sản phẩm</NavLink>
                     <NavLink to="/chinh-sach" className={({ isActive }) => isActive ? 'active' : undefined}>Chính sách</NavLink>
                     <a href="/#gioi-thieu">Giới thiệu</a>
-                    <a href="/#lien-he">Liên hệ</a>
+                    <NavLink to="/lien-he" className={({ isActive }) => isActive ? 'active' : undefined}>Liên hệ</NavLink>
                 </nav>
 
                 <form className="header-search-wrap" onSubmit={handleSearch}>
@@ -96,15 +97,17 @@ function Header() {
                         <span className="cart-count">{cartCount}</span>
                     </Link>
                     {user ? (
-                        <>
-                            <Link to="/profile" className="profile-button" aria-label={`Hồ sơ ${user.fullName}`}>
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <circle cx="12" cy="8" r="3.5" />
-                                    <path d="M5.5 20a6.5 6.5 0 0 1 13 0" />
-                                </svg>
-                            </Link>
-                            <button type="button" className="btn-register" onClick={handleSignOut}>Đăng xuất</button>
-                        </>
+                        <button
+                            type="button"
+                            className="profile-button profile-button--user"
+                            aria-label={`Tài khoản: ${user.fullName}`}
+                            aria-haspopup="dialog"
+                            aria-controls="account-drawer"
+                            aria-expanded={drawerOpen}
+                            onClick={() => setDrawerOpen(true)}
+                        >
+                            <UserAvatar user={user} size={40} />
+                        </button>
                     ) : (
                         <Link to="/login" className="profile-button" aria-label="Đăng nhập">
                             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -152,6 +155,7 @@ function Header() {
                     </button>
                 </div>
             </div>
+            {user && <AccountDrawer open={drawerOpen} onClose={closeDrawer} />}
         </header>
     );
 }

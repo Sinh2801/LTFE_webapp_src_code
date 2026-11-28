@@ -1,3 +1,4 @@
+import UserAvatar from '../common/UserAvatar'
 import { formatDate } from '../../libs/format'
 import type { User } from '../../libs/types'
 
@@ -10,7 +11,7 @@ function ProfileHero({ user, stats }: { user: User; stats: Stat[] }) {
     return (
         <section className="acct-hero">
             <div className="acct-hero__who">
-                <span className="acct-hero__avatar" aria-hidden="true">{user.fullName.charAt(0).toUpperCase()}</span>
+                <UserAvatar user={user} size={68} className="acct-hero__avatar" />
                 <div>
                     <span className="home-section__eyebrow acct-hero__eyebrow">TÀI KHOẢN CỦA TÔI</span>
                     <h1>{user.fullName}</h1>

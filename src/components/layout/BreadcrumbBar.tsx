@@ -39,6 +39,8 @@ function BreadcrumbBar() {
         ]
     } else if (pathname === '/chinh-sach') {
         items = [{ label: 'Chính sách' }]
+    } else if (pathname === '/lien-he') {
+        items = [{ label: 'Liên hệ' }]
     } else {
         items = [{ label: 'Trang' }]
     }
