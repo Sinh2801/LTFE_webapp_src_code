@@ -120,8 +120,8 @@ function ProductsPage() {
     return (
         <main className="catalog-page">
             <div className="catalog-intro">
-                <h1>Kho mã nguồn dành cho dự án của bạn</h1>
-                <p>Tìm, xem trước và chọn mã nguồn phù hợp theo lĩnh vực, công nghệ và ngân sách.</p>
+                <h1>Tìm kiếm mã nguồn tại đây</h1>
+                <p>Xem trước và lựa chọn mã nguồn phù hợp theo lĩnh vực, công nghệ và ngân sách.</p>
             </div>
 
             <form

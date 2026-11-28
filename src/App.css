@@ -1245,10 +1245,10 @@
 .product-card__actions button:hover { background: var(--brand-blue-dark); }
 
 .catalog-page, .product-detail-page { max-width: 1240px; min-height: 55vh; margin: 0 auto; padding: 42px 24px 64px; }
-.catalog-intro { padding: 28px 0 20px; }
-.catalog-intro h1 { max-width: 760px; margin: 10px 0; color: var(--brand-dark); font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.04em; }
+.catalog-intro { text-align: center;max-width: 680px;margin: 0 auto 24px;}
+.catalog-intro h1 { max-width: 760px; margin: 10px 0; color: var(--brand-blue); font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.04em; }
 .catalog-intro p { max-width: 700px; margin: 0; color: var(--text-muted); font-size: 1.05rem; line-height: 1.6; }
-.catalog-search { display: flex; gap: 10px; max-width: 720px; padding: 7px; border: 1px solid var(--border-color); border-radius: 13px; background: var(--surface); box-shadow: 0 8px 24px #0f172a0b; }
+.catalog-search { display: flex; margin: 0 auto 70px ;justify-content: center; align-items: center ;gap: 10px; max-width: 720px; padding: 7px; border: 1px solid var(--border-color); border-radius: 13px; background: var(--surface); box-shadow: 0 8px 24px #0f172a0b; }
 .catalog-search input { min-width: 0; flex: 1; padding: 0 12px; border: 0; outline: none; background: transparent; color: var(--text-main); font: inherit; }
 .catalog-search button, .catalog-empty button { padding: 11px 18px; border: 0; border-radius: 9px; background: var(--brand-blue); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
 .catalog-toolbar { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin: 30px 0 22px; padding: 18px 0; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
@@ -4643,6 +4643,17 @@
 @keyframes scroll-reviews-right {
     0% { transform: translateX(-33.333333%); }
     100% { transform: translateX(0); }
+}
+
+#review-link,
+#review-link:hover,
+#review-link:focus-visible {
+    text-decoration: none;
+    border-bottom: none;
+}
+
+#review-link::after {
+    content: none;
 }
 
 .review-card {
