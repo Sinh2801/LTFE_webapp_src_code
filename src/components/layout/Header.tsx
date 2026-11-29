@@ -60,8 +60,8 @@ function Header() {
                     <NavLink to="/" end className={({ isActive }) => isActive ? 'active' : undefined}>Trang chủ</NavLink>
                     <NavLink to="/products" className={({ isActive }) => isActive ? 'active' : undefined}>Sản phẩm</NavLink>
                     <NavLink to="/chinh-sach" className={({ isActive }) => isActive ? 'active' : undefined}>Chính sách</NavLink>
-                    <a href="/#gioi-thieu">Giới thiệu</a>
-                    <NavLink to="/lien-he" className={({ isActive }) => isActive ? 'active' : undefined}>Liên hệ</NavLink>
+                    <NavLink to="/gioi-thieu" className={({ isActive }) => isActive ? 'active' : undefined}>Giới thiệu</NavLink>
+                    <a href="/#lien-he">Liên hệ</a>
                 </nav>
 
                 <form className="header-search-wrap" onSubmit={handleSearch}>
