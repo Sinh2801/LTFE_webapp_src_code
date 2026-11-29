@@ -18,6 +18,7 @@ import PolicyPage from '../pages/PolicyPage';
 import AboutPage from '../pages/AboutPage';
 import ForgotPasswordPage from '../pages/ForgotPasswordPage';
 import SocialAuthPage from '../pages/SocialAuthPage';
+import ContactPage from '../pages/ContactPage';
 
 const router = createBrowserRouter([
     {

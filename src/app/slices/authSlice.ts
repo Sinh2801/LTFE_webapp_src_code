@@ -85,6 +85,17 @@ export const updateProfile = createAsyncThunk<User, { fullName: string }, { reje
     },
 )
 
+export const updateAvatar = createAsyncThunk<User, string | null, { rejectValue: string }>(
+    'auth/updateAvatar',
+    async (avatar, { rejectWithValue }) => {
+        try {
+            return await userService.updateAvatar({ avatar })
+        } catch (error) {
+            return rejectWithValue(getErrorMessage(error))
+        }
+    },
+)
+
 export const changePassword = createAsyncThunk<
     void,
     { currentPassword?: string; newPassword: string },
@@ -175,6 +186,9 @@ const authSlice = createSlice({
                 state.error = action.payload ?? 'Đăng ký thất bại'
             })
             .addCase(updateProfile.fulfilled, (state, action) => {
+                state.user = action.payload
+            })
+            .addCase(updateAvatar.fulfilled, (state, action) => {
                 state.user = action.payload
             })
     },

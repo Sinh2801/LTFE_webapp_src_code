@@ -27,6 +27,7 @@ export const authService = {
 
 export const userService = {
     updateProfile: (body: { fullName: string }) => api.put<User>('/users/me', body),
+    updateAvatar: (body: { avatar: string | null }) => api.put<User>('/users/me/avatar', body),
     changePassword: (body: { currentPassword?: string; newPassword: string }) =>
         api.put<null>('/users/me/password', body),
 }

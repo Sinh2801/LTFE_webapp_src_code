@@ -1,0 +1,21 @@
+.cart-item--checkout {
+    cursor: default;
+}
+
+.cart-item--checkout:hover {
+    background: transparent;
+}
+
+.cart-item--checkout .cart-item__thumb-link {
+    display: block;
+}
+
+.checkout-thumb-empty {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+    background: var(--input-bg, #f1f5f9);
+    color: var(--text-muted, #64748b);
+    font-size: 12px;
+}

@@ -3,6 +3,10 @@ import { Link, useLocation } from 'react-router-dom'
 import InstallGuide from '../components/product/InstallGuide'
 import WarrantyPolicy from '../components/product/WarrantyPolicy'
 import { WARRANTY_DAYS } from '../libs/warranty'
+import PageBanner from '../components/common/PageBanner'
+import '../styles/contact.css'
+
+const POLICY_BANNER = 'photo' as const
 
 const SECTIONS = [
     { id: 'mua-va-tai', label: 'Mua & tải mã nguồn' },
@@ -33,20 +37,11 @@ function PolicyPage() {
 
     return (
         <>
-            <section className="policy-banner">
-                <div className="policy-banner__content">
-                    <span className="policy-banner__sub">SourceCodeTST</span>
-                    <h1 className="policy-banner__title">CHÍNH SÁCH</h1>
-                </div>
-                <div className="ux-shape-divider ux-shape-divider--bottom">
-                    <svg viewBox="0 0 1000 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-                        <path
-                            className="ux-shape-fill"
-                            d="M1000 100H0V80H479.686C481.808 80 483.843 80.8429 485.343 82.3432L497.879 94.8787C499.05 96.0503 500.95 96.0503 502.121 94.8787L514.657 82.3431C516.157 80.8428 518.192 80 520.314 80H1000V100Z"
-                        />
-                    </svg>
-                </div>
-            </section>
+            <PageBanner
+                variant={POLICY_BANNER}
+                eyebrow="SourceCodeTST"
+                title="CHÍNH SÁCH"
+            />
 
             <main className="policy-page">
                 <header className="policy-intro">

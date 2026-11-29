@@ -1,0 +1,117 @@
+.user-avatar {
+    display: inline-grid;
+    flex: 0 0 auto;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fc734c, #ff5e32);
+    color: #fff;
+    font-weight: 700;
+    line-height: 1;
+    user-select: none;
+}
+
+.user-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.user-avatar svg {
+    width: 52%;
+    height: 52%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.avatar-picker {
+    display: grid;
+    gap: 16px;
+}
+
+.avatar-picker__current {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.avatar-picker__text {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+}
+
+.avatar-picker__text p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: .88rem;
+    line-height: 1.55;
+}
+
+.avatar-picker__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.avatar-picker__actions .btn-solid,
+.avatar-picker__actions .btn-ghost {
+    min-height: 38px;
+    padding: 0 14px;
+    font-size: .88rem;
+}
+
+.avatar-picker__styles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
+    gap: 10px;
+}
+
+.avatar-picker__style {
+    display: grid;
+    place-items: center;
+    padding: 4px;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    transition: transform .15s ease, border-color .15s ease;
+}
+
+.avatar-picker__style:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.avatar-picker__style.is-on {
+    border-color: var(--brand-blue);
+}
+
+.avatar-picker__style:focus-visible {
+    outline: 3px solid var(--brand-blue-border);
+    outline-offset: 2px;
+}
+
+.avatar-picker__style:disabled {
+    cursor: not-allowed;
+    opacity: .6;
+}
+
+.avatar-picker--compact .avatar-picker__current {
+    gap: 14px;
+}
+
+.avatar-picker--compact .avatar-picker__text p {
+    font-size: .8rem;
+}
+
+.avatar-picker--compact .avatar-picker__styles {
+    grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+    gap: 8px;
+}
+
+.acct-grid > .acct-card--wide {
+    grid-column: 1 / -1;
+}
