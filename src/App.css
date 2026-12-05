@@ -4908,6 +4908,94 @@
     stroke-linejoin: round;
 }
 
+.owned-panel__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.owned-panel__btn {
+    flex: 1 1 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 0 12px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.owned-panel__btn--docs {
+    background: var(--brand-blue-soft);
+    border-color: var(--brand-blue-border);
+    color: var(--brand-blue);
+}
+
+.owned-panel__btn--docs:hover {
+    background: var(--brand-blue);
+    border-color: var(--brand-blue);
+    color: #ffffff;
+}
+
+.owned-panel__btn--review {
+    background: rgba(245, 158, 11, 0.12);
+    border-color: rgba(245, 158, 11, 0.35);
+    color: #b45309;
+}
+
+[data-theme='dark'] .owned-panel__btn--review {
+    background: rgba(245, 158, 11, 0.16);
+    border-color: rgba(251, 191, 36, 0.35);
+    color: #fbbf24;
+}
+
+.owned-panel__btn--review:hover {
+    background: #f59e0b;
+    border-color: #f59e0b;
+    color: #ffffff;
+}
+
+.owned-panel__btn--warranty {
+    background: rgba(22, 163, 74, 0.1);
+    border-color: rgba(22, 163, 74, 0.32);
+    color: var(--success);
+}
+
+[data-theme='dark'] .owned-panel__btn--warranty {
+    background: rgba(34, 197, 94, 0.15);
+    border-color: rgba(74, 222, 128, 0.35);
+    color: #4ade80;
+}
+
+.owned-panel__btn--warranty:hover {
+    background: var(--success);
+    border-color: var(--success);
+    color: #ffffff;
+}
+
+.owned-panel__links a,
+.owned-panel__links a:hover,
+.owned-panel__links a:focus-visible,
+.owned-panel__btn,
+.owned-panel__btn:hover,
+.owned-panel__btn:focus-visible {
+    text-decoration: none !important;
+}
+
+.owned-panel__links a::after,
+.owned-panel__btn::after {
+    content: none;
+}
+
 @keyframes scrollToTopFadeIn {
     from {
         opacity: 0;
