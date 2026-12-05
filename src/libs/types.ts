@@ -12,7 +12,6 @@ export interface User {
     createdAt: string
     providers?: AuthProvider[]
     hasPassword?: boolean
-    avatar?: string | null
 }
 
 export interface AuthResponse {
@@ -63,6 +62,9 @@ export interface Product {
     price: number
     salePrice?: number
     thumbnail?: string
+    previewVideo?: string
+    videoUrl?: string
+    spotlightImage?: string
     demoUrl?: string
     fileName?: string
     fileSize?: number

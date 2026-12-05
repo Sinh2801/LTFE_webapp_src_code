@@ -1,5 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
-import { useAppSelector } from '../../app/hook'
+import useAPI from '../../hooks/useAPI'
+import { productUrl } from '../../libs/productApi'
+import type { Product } from '../../libs/types'
 
 interface BreadcrumbItem {
     label: string
@@ -8,7 +10,8 @@ interface BreadcrumbItem {
 
 function BreadcrumbBar() {
     const { pathname } = useLocation()
-    const productDetail = useAppSelector((state) => state.products.detail)
+    const productId = pathname.startsWith('/products/') ? decodeURIComponent(pathname.slice('/products/'.length).split('/')[0] ?? '') : ''
+    const { data: productDetail } = useAPI<Product>(productId ? productUrl(productId) : null)
 
     if (pathname === '/') return null
 
@@ -39,8 +42,6 @@ function BreadcrumbBar() {
         ]
     } else if (pathname === '/chinh-sach') {
         items = [{ label: 'Chính sách' }]
-    } else if (pathname === '/lien-he') {
-        items = [{ label: 'Liên hệ' }]
     } else {
         items = [{ label: 'Trang' }]
     }

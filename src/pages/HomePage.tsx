@@ -1,7 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useAppDispatch, useAppSelector } from '../app/hook'
 import { fetchCategories } from '../app/slices/categorySlice'
-import { fetchFeatured, fetchList } from '../app/slices/productSlice'
+import useAPI from '../hooks/useAPI'
+import { PRODUCTS_URL, queryProducts, requestStatus } from '../libs/productApi'
+import type { Product } from '../libs/types'
 import CategoryGrid from '../components/home/CategoryGrid'
 import TechMarquee from '../components/home/TechMarquee'
 import CustomerReviews from '../components/home/CustomerReviews'
@@ -19,7 +21,17 @@ import blogImg3 from '../assets/blog-thumb-3.png'
 function HomePage() {
     const dispatch = useAppDispatch()
     const categories = useAppSelector((state) => state.categories)
-    const products = useAppSelector((state) => state.products)
+    const catalog = useAPI<Product[]>(PRODUCTS_URL)
+    const featuredProducts = useMemo(
+        () => queryProducts(catalog.data ?? [], { featured: true, limit: 6, sort: 'popular' }).items,
+        [catalog.data]
+    )
+    const latestProducts = useMemo(
+        () => queryProducts(catalog.data ?? [], { page: 1, limit: 12, sort: 'newest' }).items,
+        [catalog.data]
+    )
+    const featuredStatus = requestStatus(catalog.loading, catalog.error)
+    const latestStatus = featuredStatus
     const latestSliderRef = useRef<HTMLDivElement>(null)
     const [canScrollLeft, setCanScrollLeft] = useState(false)
     const [canScrollRight, setCanScrollRight] = useState(true)
@@ -44,13 +56,11 @@ function HomePage() {
 
     useEffect(() => {
         dispatch(fetchCategories())
-        dispatch(fetchFeatured())
-        dispatch(fetchList({ page: 1, limit: 12, sort: 'newest' }))
     }, [dispatch])
 
     useEffect(() => {
         updateSliderButtons()
-    }, [products.list])
+    }, [latestProducts])
 
     return (
         <main className="home-page">
@@ -63,10 +73,10 @@ function HomePage() {
             />
             <TechMarquee />
             <FeaturedSection
-                products={products.featured}
-                status={products.featuredStatus}
-                error={products.error}
-                onRetry={() => dispatch(fetchFeatured())}
+                products={featuredProducts}
+                status={featuredStatus}
+                error={catalog.error}
+                onRetry={catalog.refetch}
             />
             <section className="home-section home-latest">
                 <div className="home-section__heading home-latest-heading">
@@ -76,8 +86,8 @@ function HomePage() {
                     </div>
                     <Link className="home-category-all" to="/products?sort=newest">Xem tất cả <span aria-hidden="true">→</span></Link>
                 </div>
-                {products.listStatus === 'loading' && <div className="loading"><span className="loading__spinner" />Đang cập nhật sản phẩm...</div>}
-                {products.listStatus === 'succeeded' && products.list.length > 0 && (
+                {latestStatus === 'loading' && <div className="loading"><span className="loading__spinner" />Đang cập nhật sản phẩm...</div>}
+                {latestStatus === 'succeeded' && latestProducts.length > 0 && (
                     <div className="home-slider-container">
                         <button
                             type="button"
@@ -95,7 +105,7 @@ function HomePage() {
                             ref={latestSliderRef}
                             onScroll={updateSliderButtons}
                         >
-                            {products.list.map((product) => (
+                            {latestProducts.map((product) => (
                                 <div className="home-slider-item" key={product.id}>
                                     <ProductCard product={product} />
                                 </div>
@@ -114,7 +124,7 @@ function HomePage() {
                         </button>
                     </div>
                 )}
-                {products.listStatus === 'succeeded' && products.list.length === 0 && <p className="home-message">Sản phẩm mới sẽ được cập nhật tại đây.</p>}
+                {latestStatus === 'succeeded' && latestProducts.length === 0 && <p className="home-message">Sản phẩm mới sẽ được cập nhật tại đây.</p>}
             </section>
             <HowItWorks />
             <section className="home-section home-tech-corner" id="tin-tuc">

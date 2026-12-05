@@ -1,10 +1,5 @@
 ﻿import { Link } from 'react-router-dom'
 import type { Product } from '../../libs/types'
-import spotlightImg1 from '../../assets/spotlight-slot-1.jpg'
-import spotlightImg5 from '../../assets/spotlight-slot-5.png'
-import spotlightImg3 from '../../assets/spotlight-slot-3.jpg'
-import spotlightImg4 from '../../assets/spotlight-slot-4.jpg'
-import pokemonVideo from '../../assets/pokemon.mp4'
 
 interface FeaturedSectionProps {
     products?: Product[]
@@ -13,7 +8,157 @@ interface FeaturedSectionProps {
     onRetry?: () => void
 }
 
-function FeaturedSection(_props: FeaturedSectionProps) {
+function formatPrice(product: Product): string {
+    return `${(product.salePrice ?? product.price).toLocaleString('vi-VN')}đ`
+}
+
+function ProductImage({ product, className }: { product: Product; className: string }) {
+    const src = product.spotlightImage ?? product.thumbnail
+    if (src) {
+        return <img src={src} alt={product.title} className={className} loading="lazy" />
+    }
+    return <div className={`${className} spotlight-slot__placeholder`} aria-hidden="true" />
+}
+
+function HeroSlot({ product }: { product: Product }) {
+    return (
+        <div className="spotlight-slot spotlight-slot--hero">
+            <ProductImage product={product} className="spotlight-slot__bg" />
+            <div className="spotlight-slot__overlay"></div>
+            <div className="spotlight-slot__badge">
+                <span className="spotlight-dot"></span> BEST SELLER #1
+            </div>
+            <div className="spotlight-slot__content">
+                <h3>{product.title}</h3>
+                <p>{product.description}</p>
+                <div className="spotlight-slot__price">Từ <strong>{formatPrice(product)}</strong></div>
+                <Link to={`/products/${product.id}`} className="spotlight-btn">Mua ngay →</Link>
+            </div>
+        </div>
+    )
+}
+
+function BottomLeftSlot({ product }: { product: Product }) {
+    return (
+        <div className="spotlight-slot spotlight-slot--bottom-left">
+            <ProductImage product={product} className="spotlight-slot__bg spotlight-slot__bg--right" />
+            <div className="spotlight-slot__overlay spotlight-slot__overlay--left"></div>
+            <div className="spotlight-slot__badge spotlight-slot__badge--ai">
+                {product.category}
+            </div>
+            <div className="spotlight-slot__content">
+                <h3>{product.title}</h3>
+                <p>{product.description}</p>
+                <div className="spotlight-slot__price spotlight-slot__price--yellow">Từ <strong>{formatPrice(product)}</strong></div>
+            </div>
+        </div>
+    )
+}
+
+function SquareSlot({ product, position }: { product: Product; position: 1 | 2 }) {
+    return (
+        <div className={`spotlight-slot spotlight-slot--square-${position}`}>
+            <ProductImage product={product} className="spotlight-slot__bg" />
+            <div className="spotlight-slot__overlay spotlight-slot__overlay--square"></div>
+            <div className="spotlight-slot__content">
+                <h3>{product.title}</h3>
+                <div className="spotlight-slot__price spotlight-slot__price--yellow">{formatPrice(product)}</div>
+            </div>
+        </div>
+    )
+}
+
+function VideoSlot({ product }: { product: Product }) {
+    const toggleSound = (event: React.MouseEvent<HTMLVideoElement>) => {
+        event.currentTarget.muted = !event.currentTarget.muted
+    }
+
+    return (
+        <div className="spotlight-slot spotlight-slot--video-large">
+            {product.previewVideo ? (
+                <video
+                    className="spotlight-slot__video"
+                    src={product.previewVideo}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    onClick={toggleSound}
+                    title="Bấm để bật/tắt tiếng"
+                />
+            ) : (
+                <ProductImage product={product} className="spotlight-slot__video" />
+            )}
+            <div className="spotlight-slot__overlay spotlight-slot__overlay--video"></div>
+            {product.videoUrl ? (
+                <a
+                    href={product.videoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="spotlight-badge-video spotlight-badge-video--link"
+                    title="Mở video gốc trong tab mới"
+                >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    Video
+                </a>
+            ) : (
+                <span className="spotlight-badge-video" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    Video
+                </span>
+            )}
+            <div className="spotlight-slot__content">
+                <h3>{product.title}</h3>
+                <p>{product.description}</p>
+                <div className="spotlight-slot__bottom-row">
+                    <span className="spotlight-slot__price spotlight-slot__price--yellow">{formatPrice(product)}</span>
+                    <Link to={`/products/${product.id}`} className="spotlight-btn spotlight-btn--outline">Khám phá →</Link>
+                </div>
+            </div>
+        </div>
+    )
+}
+
+function FeaturedSection({ products = [], status = 'succeeded', error, onRetry }: FeaturedSectionProps) {
+    const [hero, bottomLeft, square1, square2, video] = products
+
+    let body
+    if (status === 'loading' || status === 'idle') {
+        body = <div className="loading"><span className="loading__spinner" />Đang tải sản phẩm nổi bật...</div>
+    } else if (status === 'failed') {
+        body = (
+            <div className="catalog-empty">
+                <p>{error ?? 'Không tải được sản phẩm nổi bật'}</p>
+                {onRetry && <button type="button" onClick={onRetry}>Thử lại</button>}
+            </div>
+        )
+    } else if (products.length === 0) {
+        body = <p className="home-message">Sản phẩm nổi bật sẽ được cập nhật tại đây.</p>
+    } else {
+        body = (
+            <div className="spotlight-bento-container">
+                <div className="spotlight-column spotlight-column--left">
+                    {hero && <HeroSlot product={hero} />}
+                    {bottomLeft && <BottomLeftSlot product={bottomLeft} />}
+                </div>
+
+                <div className="spotlight-column spotlight-column--right">
+                    {(square1 || square2) && (
+                        <div className="spotlight-top-mini-row">
+                            {square1 && <SquareSlot product={square1} position={1} />}
+                            {square2 && <SquareSlot product={square2} position={2} />}
+                        </div>
+                    )}
+                    {video && <VideoSlot product={video} />}
+                </div>
+            </div>
+        )
+    }
+
     return (
         <section className="home-section home-featured">
             <div className="home-section__heading home-featured-heading">
@@ -25,91 +170,7 @@ function FeaturedSection(_props: FeaturedSectionProps) {
                     Xem tất cả <span aria-hidden="true">→</span>
                 </Link>
             </div>
-
-            <div className="spotlight-bento-container">
-                <div className="spotlight-column spotlight-column--left">
-                    <div className="spotlight-slot spotlight-slot--hero">
-                        <img src={spotlightImg1} alt="Website Quán Cà Phê & Đồ Uống T1 Brew" className="spotlight-slot__bg" />
-                        <div className="spotlight-slot__overlay"></div>
-                        <div className="spotlight-slot__badge">
-                            <span className="spotlight-dot"></span> BEST SELLER #1
-                        </div>
-                        <div className="spotlight-slot__content">
-                            <h3>Website Cà Phê T1 Brew</h3>
-                            <p>Full source code website thương hiệu đồ uống & cà phê, đặt món nhanh, tối ưu trải nghiệm cao cấp.</p>
-                            <div className="spotlight-slot__price">Từ <strong>2.000.000đ</strong></div>
-                            <Link to="/products" className="spotlight-btn">Mua ngay →</Link>
-                        </div>
-                    </div>
-
-                    <div className="spotlight-slot spotlight-slot--bottom-left">
-                        <img src={spotlightImg5} alt="TeaLeaf AI - Hệ Thống Trí Tuệ Nhân Tạo Nhận Diện Bệnh Lá Chè" className="spotlight-slot__bg spotlight-slot__bg--right" />
-                        <div className="spotlight-slot__overlay spotlight-slot__overlay--left"></div>
-                        <div className="spotlight-slot__badge spotlight-slot__badge--ai">
-                            AI MODEL
-                        </div>
-                        <div className="spotlight-slot__content">
-                            <h3>TeaLeaf AI – Nhận Diện Bệnh Lá Chè</h3>
-                            <p>Mô hình Deep Learning nhận diện bệnh cây trồng chính xác 91.5%, chuẩn đoán nhanh từ camera & file ảnh.</p>
-                            <div className="spotlight-slot__price spotlight-slot__price--yellow">Từ <strong>1.490.000đ</strong></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div className="spotlight-column spotlight-column--right">
-                    <div className="spotlight-top-mini-row">
-                        <div className="spotlight-slot spotlight-slot--square-1">
-                            <img src={spotlightImg3} alt="EGA Bike - Giao Diện Bán Xe Đạp & Phụ Kiện" className="spotlight-slot__bg" />
-                            <div className="spotlight-slot__overlay spotlight-slot__overlay--square"></div>
-                            <div className="spotlight-slot__content">
-                                <h3>App EGA Bike</h3>
-                                <div className="spotlight-slot__price spotlight-slot__price--yellow">2.800.000đ</div>
-                            </div>
-                        </div>
-
-                        <div className="spotlight-slot spotlight-slot--square-2">
-                            <img src={spotlightImg4} alt="IP Camera Manager - Phần Mềm Quản Lý Camera" className="spotlight-slot__bg" />
-                            <div className="spotlight-slot__overlay spotlight-slot__overlay--square"></div>
-                            <div className="spotlight-slot__content">
-                                <h3>IP Camera Manager</h3>
-                                <div className="spotlight-slot__price spotlight-slot__price--yellow">1.850.000đ</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="spotlight-slot spotlight-slot--video-large">
-                        <video
-                            className="spotlight-slot__video"
-                            src={pokemonVideo}
-                            autoPlay
-                            loop
-                            muted
-                            playsInline
-                        />
-                        <div className="spotlight-slot__overlay spotlight-slot__overlay--video"></div>
-                        <a
-                            href="https://drive.google.com/file/d/1uuWMeE-jjbEfxQz2d4-YXTDT8giA3Ekl/view"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="spotlight-badge-video spotlight-badge-video--link"
-                            title="Xem video trên Google Drive"
-                        >
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                            </svg>
-                            Video ↗
-                        </a>
-                        <div className="spotlight-slot__content">
-                            <h3>Source Game Mobile Pokemon Tân Thần Thú</h3>
-                            <p>Fullsource game đầy đủ Cocos2dx, Server Java, SQL, hỗ trợ Android & iOS.</p>
-                            <div className="spotlight-slot__bottom-row">
-                                <span className="spotlight-slot__price spotlight-slot__price--yellow">500.000đ</span>
-                                <Link to="/products" className="spotlight-btn spotlight-btn--outline">Khám phá →</Link>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            {body}
         </section>
     )
 }
