@@ -5,7 +5,6 @@ import cartReducer, { saveCart } from './slices/cartSlice'
 import categoryReducer from './slices/categorySlice'
 import libraryReducer from './slices/librarySlice'
 import orderReducer from './slices/orderSlice'
-import productReducer from './slices/productSlice'
 import favoritesReducer, { saveFavorites } from './slices/favoritesSlice'
 import reviewReducer from './slices/reviewSlice'
 import warrantyReducer from './slices/warrantySlice'
@@ -15,7 +14,6 @@ export const store = configureStore({
         auth: authReducer,
         cart: cartReducer,
         categories: categoryReducer,
-        products: productReducer,
         orders: orderReducer,
         library: libraryReducer,
         favorites: favoritesReducer,
