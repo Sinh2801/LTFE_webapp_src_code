@@ -1,5 +1,5 @@
 import { API_BASE } from '../libs/apiClient'
-import type {UserRole, Order, Product, PaymentMethod, PaginatedResult, Review, ReviewSummary, LibraryItem, WarrantyTicket, WarrantyType, AuthProvider, MailMessage, SocialProvider,
+import type {UserRole, Order, VoucherValidationResult, Product, PaymentMethod, PaginatedResult, Review, ReviewSummary, LibraryItem, WarrantyTicket, WarrantyType, AuthProvider, MailMessage, SocialProvider,
 } from '../libs/types'
 import {loadDb as loadStoredDb, nextId, saveDb, type FakeDb, type StoredOrder, type StoredTicket, type FakeProduct, type ResetRecord} from './db'
 import type { SeedUser } from './seed'
@@ -197,6 +197,8 @@ function optionalBoolean(query: URLSearchParams, key: string): boolean | undefin
     if (raw === 'false' || raw === '0') return false
     throw new HttpError(422, `Tham số ${key} không hợp lệ`)
 }
+
+
 
 add('GET', '/categories', async () => {
     const db = loadDb()
@@ -695,12 +697,25 @@ add('POST', '/orders', async ({ token, body }) => {
             thumbnail: product.thumbnail,
         }
     })
-    const total = items.reduce((sum, item) => sum + item.price, 0)
+    const subtotal = items.reduce((sum, item) => sum + item.price, 0)
+
+    let discountAmount = 0
+    let appliedCode: string | null = null
+    if (typeof input.voucherCode === 'string' && input.voucherCode.trim() !== '') {
+        const evaluated = evaluateVoucher(db, input.voucherCode, subtotal)
+        discountAmount = evaluated.discountAmount
+        appliedCode = evaluated.voucher.code
+        evaluated.voucher.usedCount += 1
+    }
+    const total = Math.max(0, subtotal - discountAmount)
 
     const order: StoredOrder = {
         id: nextId(db, 'o'),
         userId: user.id,
         items,
+        subtotal,
+        discountAmount,
+        voucherCode: appliedCode,
         total,
         status: 'pending',
         paymentMethod: null,
@@ -964,11 +979,69 @@ add('POST', '/warranty-requests', async ({ token, body }) => {
     return success(publicTicket(ticket), 201, 'Đã tiếp nhận yêu cầu bảo hành')
 })
 
+add('POST', '/vouchers/validate', async ({ token, body }) => {
+    const db = loadDb()
+    requireUser(db, token)
+    const input = bodyObject(body)
+    const code = typeof input.code === 'string' ? input.code : ''
+    const ids = Array.isArray(input.productIds)
+        ? input.productIds.filter((id): id is string => typeof id === 'string')
+        : []
+
+    if (ids.length === 0) throw new HttpError(400, 'Chưa có sản phẩm nào để áp dụng mã')
+
+    const subtotal = ids.reduce((sum, id) => sum + effectivePrice(findProduct(id)), 0)
+    const result = evaluateVoucher(db, code, subtotal)
+    return success(result, 200, `Đã áp dụng mã ${result.voucher.code}`)
+})
+
+function evaluateVoucher(db: FakeDb, rawCode: string, subtotal: number): VoucherValidationResult {
+    const code = rawCode.trim().toUpperCase()
+    if (!code) throw new HttpError(422, 'Vui lòng nhập mã giảm giá')
+
+    const voucher = db.vouchers.find((v) => v.code.toUpperCase() === code)
+    if (!voucher || !voucher.active) {
+        throw new HttpError(404, 'Mã giảm giá không tồn tại hoặc đã ngừng áp dụng')
+    }
+    if (Date.parse(voucher.expiresAt) <= Date.now()) {
+        throw new HttpError(422, 'Mã giảm giá này đã hết hạn sử dụng')
+    }
+    if (voucher.usedCount >= voucher.usageLimit) {
+        throw new HttpError(422, 'Mã giảm giá này đã hết lượt sử dụng')
+    }
+    if (subtotal < voucher.minOrderAmount) {
+        throw new HttpError(
+            422,
+            `Mã ${voucher.code} chỉ áp dụng cho đơn hàng từ ${formatPrice(voucher.minOrderAmount)} trở lên`,
+        )
+    }
+
+    let discountAmount = 0
+    if (voucher.discountType === 'percent') {
+        discountAmount = Math.round((subtotal * voucher.discountValue) / 100)
+        if (voucher.maxDiscount !== undefined) {
+            discountAmount = Math.min(discountAmount, voucher.maxDiscount)
+        }
+    } else {
+        discountAmount = voucher.discountValue
+    }
+
+    // Không cho phép tiền giảm vượt quá tổng giá trị đơn hàng
+    discountAmount = Math.min(discountAmount, subtotal)
+    const finalTotal = Math.max(0, subtotal - discountAmount)
+
+    return { voucher, subtotal, discountAmount, finalTotal }
+}
+
+
 export function toPublicOrder(order: StoredOrder): Order {
     return {
         id: order.id,
         userId: order.userId,
         items: order.items,
+        subtotal: order.subtotal ?? order.total,
+        discountAmount: order.discountAmount ?? 0,
+        voucherCode: order.voucherCode ?? null,
         total: order.total,
         status: order.status,
         paymentMethod: order.paymentMethod,

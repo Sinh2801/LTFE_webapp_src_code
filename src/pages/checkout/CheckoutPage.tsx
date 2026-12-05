@@ -60,8 +60,7 @@ export function CheckoutPage() {
                 return
             }
             setStatus('failed')
-            setError(
-                result.status === 'failed'
+            setError(result.status === 'failed'
                     ? 'Giao dịch chưa thành công. Đơn hàng vẫn được lưu, bạn có thể đổi phương thức và thử lại.'
                     : 'Hệ thống vẫn đang xử lý giao dịch. Vui lòng kiểm tra lại trong mục Đơn hàng.',
             )
@@ -132,29 +131,15 @@ export function CheckoutPage() {
                         <section className="checkout-section">
                             <h2 className="section-title">Phương thức thanh toán</h2>
                             <div className="payment-methods">
-                                <label
-                                    className={`payment-method-label ${paymentMethod === 'card' ? 'active' : ''}`}
-                                >
-                                    <input
-                                        type="radio"
-                                        name="payment"
-                                        checked={paymentMethod === 'card'}
-                                        onChange={() => setPaymentMethod('card')}
-                                    />
+                                <label className={`payment-method-label ${paymentMethod === 'card' ? 'active' : ''}`}>
+                                    <input type="radio" name="payment" checked={paymentMethod === 'card'} onChange={() => setPaymentMethod('card')}/>
                                     <div className="payment-info">
                                         <h4>Thẻ thanh toán</h4>
                                         <p>Giao dịch mô phỏng được xử lý tự động.</p>
                                     </div>
                                 </label>
-                                <label
-                                    className={`payment-method-label ${paymentMethod === 'wallet' ? 'active' : ''}`}
-                                >
-                                    <input
-                                        type="radio"
-                                        name="payment"
-                                        checked={paymentMethod === 'wallet'}
-                                        onChange={() => setPaymentMethod('wallet')}
-                                    />
+                                <label className={`payment-method-label ${paymentMethod === 'wallet' ? 'active' : ''}`}>
+                                    <input type="radio" name="payment" checked={paymentMethod === 'wallet'} onChange={() => setPaymentMethod('wallet')}/>
                                     <div className="payment-info">
                                         <h4>Ví điện tử</h4>
                                         <p>Chọn để mô phỏng giao dịch không thành công.</p>
@@ -193,13 +178,8 @@ export function CheckoutPage() {
                         {error && (
                             <p className="checkout-error" role="alert">
                                 {error}
-                            </p>
-                        )}
-                        <button
-                            className="btn-checkout"
-                            disabled={status === 'processing'}
-                            onClick={confirm}
-                        >
+                            </p>)}
+                        <button className="btn-checkout" disabled={status === 'processing'} onClick={confirm}>
                             {status === 'processing'
                                 ? 'Đang xử lý thanh toán...'
                                 : status === 'failed'
