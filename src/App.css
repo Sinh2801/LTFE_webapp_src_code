@@ -9,14 +9,14 @@
 }
 
 .header-container {
-    max-width: 1340px;
+    max-width: 1400px;
     min-height: 74px;
     margin: auto;
     padding: 0 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 18px;
+    gap: 20px;
 }
 
 .brand {
@@ -197,9 +197,10 @@
 .main-nav {
     display: flex;
     align-items: center;
-    gap: 26px;
+    gap: 22px;
+    margin-right: auto;
     white-space: nowrap;
-    font-size: 18px;
+    font-size: 15.5px;
 }
 
 .main-nav a {
@@ -247,8 +248,8 @@
     display: inline-flex;
     min-height: 38px;
     align-items: center;
-    gap: 7px;
-    padding: 0 10px;
+    gap: 6px;
+    padding: 0 8px;
     border: 1px solid var(--border-color);
     border-radius: 999px;
     background: var(--surface);
@@ -324,15 +325,15 @@
 .header-actions {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
     white-space: nowrap;
 }
 
 .cart-button {
     position: relative;
     display: grid;
-    width: 42px;
-    height: 42px;
+    width: 38px;
+    height: 38px;
     flex: 0 0 auto;
     place-items: center;
     border-radius: 50%;
@@ -342,8 +343,8 @@
 
 .favorite-button {
     display: grid;
-    width: 42px;
-    height: 42px;
+    width: 38px;
+    height: 38px;
     flex: 0 0 auto;
     place-items: center;
     border-radius: 50%;
@@ -352,8 +353,8 @@
 }
 
 .favorite-button svg {
-    width: 23px;
-    height: 23px;
+    width: 20px;
+    height: 20px;
     fill: none;
     stroke: currentColor;
     stroke-linecap: round;
@@ -362,8 +363,8 @@
 }
 
 .cart-button svg {
-    width: 24px;
-    height: 24px;
+    width: 21px;
+    height: 21px;
     fill: none;
     stroke: currentColor;
     stroke-linecap: round;
@@ -382,8 +383,8 @@
     top: -2px;
     right: -3px;
     display: inline-grid;
-    min-width: 19px;
-    height: 19px;
+    min-width: 18px;
+    height: 18px;
     place-items: center;
     padding: 0 4px;
     border-radius: 999px;
@@ -395,8 +396,8 @@
 
 .profile-button {
     display: grid;
-    width: 42px;
-    height: 42px;
+    width: 38px;
+    height: 38px;
     flex: 0 0 auto;
     align-items: center;
     justify-items: center;
@@ -407,8 +408,8 @@
 }
 
 .profile-button svg {
-    width: 23px;
-    height: 23px;
+    width: 20px;
+    height: 20px;
     fill: none;
     stroke: currentColor;
     stroke-linecap: round;
@@ -3001,7 +3002,10 @@
     white-space: nowrap;
 }
 
-.home-section__heading > a:hover { text-decoration: underline; }
+.home-section__heading > a:hover {
+    color: var(--brand-blue-dark);
+    text-decoration: none;
+}
 
 .home-category-grid {
     display: grid;
@@ -3081,6 +3085,16 @@
     box-shadow: 0 2px 5px rgb(15 23 42 / 6%);
     color: var(--text-main);
     font-size: .78rem;
+    text-decoration: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.home-section__heading > .home-category-all:hover {
+    border-color: var(--brand-blue-border);
+    background: var(--brand-blue-soft);
+    color: var(--brand-blue);
+    text-decoration: none;
+    transform: translateY(-1px);
 }
 
 .home-category-card {

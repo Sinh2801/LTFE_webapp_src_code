@@ -197,7 +197,7 @@ function Header() {
                             <path d="M20.8 8.8c0 5.2-8.8 10.2-8.8 10.2S3.2 14 3.2 8.8A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z" />
                         </svg>
                     </Link>
-                    <Link to="/cart" className="cart-button">
+                    <Link to="/cart" className="cart-button" aria-label="Giỏ hàng">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6" />
                             <circle cx="10" cy="20" r="1.2" />
@@ -205,26 +205,6 @@ function Header() {
                         </svg>
                         <span className="cart-count">{cartCount}</span>
                     </Link>
-                    {user ? (
-                        <button
-                            type="button"
-                            className="profile-button profile-button--user"
-                            aria-label={`Tài khoản: ${user.fullName}`}
-                            aria-haspopup="dialog"
-                            aria-controls="account-drawer"
-                            aria-expanded={drawerOpen}
-                            onClick={() => setDrawerOpen(true)}
-                        >
-                            <UserAvatar user={user} size={40} />
-                        </button>
-                    ) : (
-                        <Link to="/login" className="profile-button" aria-label="Đăng nhập">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <circle cx="12" cy="8" r="3.5" />
-                                <path d="M5.5 20a6.5 6.5 0 0 1 13 0" />
-                            </svg>
-                        </Link>
-                    )}
                     <div className="language-picker">
                         <button
                             type="button"
@@ -235,7 +215,6 @@ function Header() {
                             onClick={() => setLanguageOpen((open) => !open)}
                         >
                             <LanguageFlag language={language} />
-                            <span>{language === 'vi' ? 'VI' : 'EN'}</span>
                             <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" /></svg>
                         </button>
                         {languageOpen && (
@@ -262,6 +241,26 @@ function Header() {
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.6 8.6 0 1 0 20.5 15.2Z" /></svg>
                         )}
                     </button>
+                    {user ? (
+                        <button
+                            type="button"
+                            className="profile-button profile-button--user"
+                            aria-label={`Tài khoản: ${user.fullName}`}
+                            aria-haspopup="dialog"
+                            aria-controls="account-drawer"
+                            aria-expanded={drawerOpen}
+                            onClick={() => setDrawerOpen(true)}
+                        >
+                            <UserAvatar user={user} size={38} />
+                        </button>
+                    ) : (
+                        <Link to="/login" className="profile-button" aria-label="Đăng nhập">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="8" r="3.5" />
+                                <path d="M5.5 20a6.5 6.5 0 0 1 13 0" />
+                            </svg>
+                        </Link>
+                    )}
                 </div>
             </div>
             {user && <AccountDrawer open={drawerOpen} onClose={closeDrawer} />}
