@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useAppSelector } from '../../app/hook'
 import sourceCodeLogo from '../../assets/sourcecode-logo.png'
 import { preferences, usePreferences } from '../../hooks/usePreferences'
+import { useToast } from '../common/Toast'
 import AccountDrawer from './AccountDrawer'
 import UserAvatar from '../common/UserAvatar'
 
@@ -33,6 +34,7 @@ function Header() {
     const user = useAppSelector((state) => state.auth.user)
     const cartCount = useAppSelector((state) => state.cart.items.length)
     const { language, theme } = usePreferences()
+    const { showToast } = useToast()
     const [languageOpen, setLanguageOpen] = useState(false)
     const [drawerOpen, setDrawerOpen] = useState(false)
     const darkMode = theme === 'dark'
@@ -41,6 +43,10 @@ function Header() {
     useEffect(() => {
         setDrawerOpen(false)
     }, [location.pathname, location.search])
+
+    useEffect(() => {
+        if (language !== 'vi') preferences.setLanguage('vi')
+    }, [language])
 
     function handleSearch(event: FormEvent<HTMLFormElement>) {
         event.preventDefault()
@@ -125,16 +131,16 @@ function Header() {
                             aria-expanded={languageOpen}
                             onClick={() => setLanguageOpen((open) => !open)}
                         >
-                            <LanguageFlag language={language} />
-                            <span>{language === 'vi' ? 'VI' : 'EN'}</span>
+                            <LanguageFlag language="vi" />
+                            <span>VI</span>
                             <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" /></svg>
                         </button>
                         {languageOpen && (
                             <div className="language-menu" role="menu">
-                                <button type="button" role="menuitemradio" aria-checked={language === 'vi'} onClick={() => { preferences.setLanguage('vi'); setLanguageOpen(false) }}>
+                                <button type="button" role="menuitemradio" aria-checked={true} onClick={() => { preferences.setLanguage('vi'); setLanguageOpen(false) }}>
                                     <LanguageFlag language="vi" /> Tiếng Việt
                                 </button>
-                                <button type="button" role="menuitemradio" aria-checked={language === 'en'} onClick={() => { preferences.setLanguage('en'); setLanguageOpen(false) }}>
+                                <button type="button" role="menuitemradio" aria-checked={false} onClick={() => { setLanguageOpen(false); showToast('Tính năng chuyển đổi sang Tiếng Anh sắp ra mắt!', 'info') }}>
                                     <LanguageFlag language="en" /> English
                                 </button>
                             </div>
