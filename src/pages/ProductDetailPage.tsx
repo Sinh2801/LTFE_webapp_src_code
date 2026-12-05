@@ -1,7 +1,9 @@
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
-import { useAppDispatch, useAppSelector } from '../app/hook'
-import { fetchOne, fetchRelated } from '../app/slices/productSlice'
+import { useAppSelector } from '../app/hook'
+import useAPI from '../hooks/useAPI'
+import { PRODUCTS_URL, productUrl, queryProducts, requestStatus } from '../libs/productApi'
+import type { Product } from '../libs/types'
 import ProductCard from '../components/common/ProductCard'
 import { Stars } from '../components/common/Stars'
 import BuyBox from '../components/product/BuyBox'
@@ -14,15 +16,19 @@ const TABS: DetailTab[] = ['mo-ta', 'cai-dat', 'bao-hanh', 'danh-gia']
 
 function ProductDetailPage() {
     const { id = '' } = useParams()
-    const dispatch = useAppDispatch()
-    const { detail, detailStatus, related } = useAppSelector((state) => state.products)
+    const { data: detail, loading: detailLoading, error: detailError } = useAPI<Product>(id ? productUrl(id) : null)
+    const detailStatus = requestStatus(detailLoading, detailError)
+    const { data: catalog } = useAPI<Product[]>(detail ? PRODUCTS_URL : null)
+    const related = useMemo(() => {
+        if (!catalog || !detail) return []
+        return queryProducts(catalog, { category: detail.categoryId ?? detail.category, limit: 5, sort: 'popular' })
+            .items.filter((item) => item.id !== detail.id)
+    }, [catalog, detail])
     const reviewState = useAppSelector((state) => state.reviews)
     const [params, setParams] = useSearchParams()
     const requestedTab = params.get('tab') as DetailTab | null
     const tab: DetailTab = requestedTab && TABS.includes(requestedTab) ? requestedTab : 'mo-ta'
 
-    useEffect(() => { dispatch(fetchOne(id)) }, [dispatch, id])
-    useEffect(() => { if (detail?.id === id) dispatch(fetchRelated({ category: detail.categoryId ?? detail.category, currentProductId: id })) }, [dispatch, detail, id])
     useEffect(() => { if (detail?.id === id) document.title = `${detail.title} | SourceCodeTST` }, [detail, id])
 
     function selectTab(next: DetailTab) {

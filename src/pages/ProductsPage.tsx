@@ -2,10 +2,11 @@ import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '../app/hook'
 import { fetchCategories } from '../app/slices/categorySlice'
-import { fetchList } from '../app/slices/productSlice'
+import useAPI from '../hooks/useAPI'
+import { PRODUCTS_URL, queryProducts, requestStatus } from '../libs/productApi'
 import ProductCard from '../components/common/ProductCard'
 import FilterSidebar, { type ProductFilterValues } from '../components/product/FilterSidebar.tsx'
-import type { ProductSort } from '../libs/types'
+import type { Product, ProductSort } from '../libs/types'
 
 const sorts: { value: ProductSort; label: string }[] = [
     { value: 'newest', label: 'Mới nhất' },
@@ -17,7 +18,6 @@ const sorts: { value: ProductSort; label: string }[] = [
 
 function ProductsPage() {
     const dispatch = useAppDispatch()
-    const { list, listStatus, pagination, error } = useAppSelector((state) => state.products)
     const categories = useAppSelector((state) => state.categories.items)
     const [params, setParams] = useSearchParams()
     const [keyword, setKeyword] = useState(params.get('q') ?? '')
@@ -49,6 +49,13 @@ function ProductsPage() {
         [page, q, category, tech, minPrice, maxPrice, rating, onSale, sort]
     )
 
+    const { data: allProducts, loading: listLoading, error: listError, refetch } = useAPI<Product[]>(PRODUCTS_URL)
+    const result = useMemo(() => queryProducts(allProducts ?? [], queryParams), [allProducts, queryParams])
+    const list = result.items
+    const pagination = result
+    const listStatus = requestStatus(listLoading, listError)
+    const error = listError
+
     useEffect(() => {
         dispatch(fetchCategories())
     }, [dispatch])
@@ -57,10 +64,6 @@ function ProductsPage() {
         const timer = window.setTimeout(() => setKeyword(q), 0)
         return () => window.clearTimeout(timer)
     }, [q])
-
-    useEffect(() => {
-        dispatch(fetchList(queryParams))
-    }, [dispatch, queryParams])
 
     const selectedCategory = useMemo(
         () => categories.find((item) => item.slug === category || item.id === category)?.name,
@@ -120,8 +123,8 @@ function ProductsPage() {
     return (
         <main className="catalog-page">
             <div className="catalog-intro">
-                <h1>Tìm kiếm mã nguồn tại đây</h1>
-                <p>Xem trước và lựa chọn mã nguồn phù hợp theo lĩnh vực, công nghệ và ngân sách.</p>
+                <h1>Kho mã nguồn dành cho dự án của bạn</h1>
+                <p>Tìm, xem trước và chọn mã nguồn phù hợp theo lĩnh vực, công nghệ và ngân sách.</p>
             </div>
 
             <form
@@ -224,7 +227,7 @@ function ProductsPage() {
                         <div className="catalog-empty">
                             <h3>Chưa tải được danh mục</h3>
                             <p>{error}</p>
-                            <button onClick={() => dispatch(fetchList(queryParams))}>Thử lại</button>
+                            <button onClick={refetch}>Thử lại</button>
                         </div>
                     )}
 
