@@ -8,7 +8,7 @@ import { useDownload } from '../../hooks/useDownload'
 import { formatDate, formatPrice, hasDiscount } from '../../libs/format'
 import type { Product } from '../../libs/types'
 import { WARRANTY_DAYS, warrantyFrom } from '../../libs/warranty'
-import { ExternalLink, Heart } from 'lucide-react';
+import { BookOpen, ExternalLink, Heart, ShieldCheck, Star } from 'lucide-react';
 
 export type DetailTab = 'mo-ta' | 'cai-dat' | 'bao-hanh' | 'danh-gia'
 
@@ -66,9 +66,18 @@ function BuyBox({ product, onSelectTab }: BuyBoxProps) {
                         {busyId === product.id ? 'Đang tải...' : 'Tải mã nguồn (.zip)'}
                     </button>
                     <div className="owned-panel__links">
-                        <button type="button" onClick={() => onSelectTab('cai-dat')}>Hướng dẫn cài đặt</button>
-                        <button type="button" onClick={() => onSelectTab('danh-gia')}>Viết đánh giá</button>
-                        <Link to={`/profile?tab=bao-hanh&product=${product.id}`}>Yêu cầu bảo hành</Link>
+                        <button type="button" className="owned-panel__btn owned-panel__btn--docs" onClick={() => onSelectTab('cai-dat')}>
+                            <BookOpen size={15} strokeWidth={2.2} />
+                            <span>Hướng dẫn cài đặt</span>
+                        </button>
+                        <button type="button" className="owned-panel__btn owned-panel__btn--review" onClick={() => onSelectTab('danh-gia')}>
+                            <Star size={15} strokeWidth={2.2} />
+                            <span>Viết đánh giá</span>
+                        </button>
+                        <Link className="owned-panel__btn owned-panel__btn--warranty" to={`/profile?tab=bao-hanh&product=${product.id}`}>
+                            <ShieldCheck size={15} strokeWidth={2.2} />
+                            <span>Yêu cầu bảo hành</span>
+                        </Link>
                     </div>
                 </div>
             ) : (
