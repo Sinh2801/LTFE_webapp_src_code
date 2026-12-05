@@ -1,8 +1,11 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useAppSelector } from '../../app/hook'
 import sourceCodeLogo from '../../assets/sourcecode-logo.png'
 import { preferences, usePreferences } from '../../hooks/usePreferences'
+import { effectivePrice, formatPrice } from '../../libs/format'
+import { catalogService } from '../../libs/services'
+import type { Product } from '../../libs/types'
 import { useToast } from '../common/Toast'
 import AccountDrawer from './AccountDrawer'
 import UserAvatar from '../common/UserAvatar'
@@ -37,20 +40,76 @@ function Header() {
     const { showToast } = useToast()
     const [languageOpen, setLanguageOpen] = useState(false)
     const [drawerOpen, setDrawerOpen] = useState(false)
+    const [searchText, setSearchText] = useState(() =>
+        location.pathname === '/products' ? new URLSearchParams(location.search).get('q') ?? '' : ''
+    )
+    const [suggestions, setSuggestions] = useState<Product[]>([])
+    const [showSuggestions, setShowSuggestions] = useState(false)
+    const [isSearching, setIsSearching] = useState(false)
+    const searchWrapRef = useRef<HTMLFormElement>(null)
     const darkMode = theme === 'dark'
     const closeDrawer = useCallback(() => setDrawerOpen(false), [])
 
     useEffect(() => {
         setDrawerOpen(false)
+        setShowSuggestions(false)
     }, [location.pathname, location.search])
 
     useEffect(() => {
-        if (language !== 'vi') preferences.setLanguage('vi')
-    }, [language])
+        function handleClickOutside(event: MouseEvent) {
+            if (searchWrapRef.current && !searchWrapRef.current.contains(event.target as Node)) {
+                setShowSuggestions(false)
+            }
+        }
+
+        document.addEventListener('mousedown', handleClickOutside)
+        return () => document.removeEventListener('mousedown', handleClickOutside)
+    }, [])
+
+    useEffect(() => {
+        const keyword = searchText.trim()
+        if (!keyword) return
+
+        let cancelled = false
+        const timer = window.setTimeout(async () => {
+            try {
+                const result = await catalogService.products({ q: keyword, limit: 5 })
+                if (!cancelled) {
+                    setSuggestions(result.items)
+                }
+            } catch {
+                if (!cancelled) {
+                    setSuggestions([])
+                }
+            } finally {
+                if (!cancelled) {
+                    setIsSearching(false)
+                }
+            }
+        }, 300)
+
+        return () => {
+            cancelled = true
+            window.clearTimeout(timer)
+        }
+    }, [searchText])
+
+    function handleSearchChange(value: string) {
+        setSearchText(value)
+        if (!value.trim()) {
+            setSuggestions([])
+            setShowSuggestions(false)
+            setIsSearching(false)
+            return
+        }
+        setShowSuggestions(true)
+        setIsSearching(true)
+    }
 
     function handleSearch(event: FormEvent<HTMLFormElement>) {
         event.preventDefault()
-        const query = String(new FormData(event.currentTarget).get('q') ?? '').trim()
+        const query = searchText.trim()
+        setShowSuggestions(false)
         navigate(query ? `/products?q=${encodeURIComponent(query)}` : '/products')
     }
 
@@ -70,15 +129,22 @@ function Header() {
                     <a href="/#lien-he">Liên hệ</a>
                 </nav>
 
-                <form className="header-search-wrap" onSubmit={handleSearch}>
+                <form className="header-search-wrap" ref={searchWrapRef} onSubmit={handleSearch}>
                     <input
-                        key={`${location.pathname}${location.search}`}
                         className="header-search"
                         type="search"
                         name="q"
                         aria-label="Tìm kiếm mã nguồn"
                         placeholder="Tìm kiếm"
-                        defaultValue={location.pathname === '/products' ? new URLSearchParams(location.search).get('q') ?? '' : ''}
+                        autoComplete="off"
+                        value={searchText}
+                        onChange={(event) => handleSearchChange(event.target.value)}
+                        onFocus={() => {
+                            if (searchText.trim()) setShowSuggestions(true)
+                        }}
+                        onKeyDown={(event) => {
+                            if (event.key === 'Escape') setShowSuggestions(false)
+                        }}
                     />
                     <button className="header-search-submit" type="submit" aria-label="Tìm kiếm">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -86,6 +152,45 @@ function Header() {
                             <path d="m16 16 4.5 4.5" />
                         </svg>
                     </button>
+                    {showSuggestions && searchText.trim() !== '' && (
+                        <div className="header-search-dropdown" role="listbox" aria-label="Gợi ý tìm kiếm">
+                            {isSearching ? (
+                                <div className="header-search-empty">Đang tìm kiếm...</div>
+                            ) : suggestions.length > 0 ? (
+                                <>
+                                    {suggestions.map((product) => (
+                                        <Link
+                                            key={product.id}
+                                            to={`/products/${product.id}`}
+                                            className="header-search-item"
+                                            onClick={() => setShowSuggestions(false)}
+                                        >
+                                            {product.thumbnail ? (
+                                                <img
+                                                    className="header-search-thumb"
+                                                    src={product.thumbnail}
+                                                    alt={product.title}
+                                                />
+                                            ) : (
+                                                <div className="header-search-thumb header-search-thumb--empty">Code</div>
+                                            )}
+                                            <div className="header-search-info">
+                                                <span className="header-search-title">{product.title}</span>
+                                                <span className="header-search-price">
+                                                    {formatPrice(effectivePrice(product))}
+                                                </span>
+                                            </div>
+                                        </Link>
+                                    ))}
+                                    <button type="submit" className="header-search-all">
+                                        Xem tất cả kết quả cho "{searchText.trim()}"
+                                    </button>
+                                </>
+                            ) : (
+                                <div className="header-search-empty">Không tìm thấy mã nguồn phù hợp</div>
+                            )}
+                        </div>
+                    )}
                 </form>
 
                 <div className="header-actions">
@@ -94,7 +199,7 @@ function Header() {
                             <path d="M20.8 8.8c0 5.2-8.8 10.2-8.8 10.2S3.2 14 3.2 8.8A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z" />
                         </svg>
                     </Link>
-                    <Link to="/cart" className="cart-button">
+                    <Link to="/cart" className="cart-button" aria-label="Giỏ hàng">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6" />
                             <circle cx="10" cy="20" r="1.2" />
@@ -102,26 +207,6 @@ function Header() {
                         </svg>
                         <span className="cart-count">{cartCount}</span>
                     </Link>
-                    {user ? (
-                        <button
-                            type="button"
-                            className="profile-button profile-button--user"
-                            aria-label={`Tài khoản: ${user.fullName}`}
-                            aria-haspopup="dialog"
-                            aria-controls="account-drawer"
-                            aria-expanded={drawerOpen}
-                            onClick={() => setDrawerOpen(true)}
-                        >
-                            <UserAvatar user={user} size={40} />
-                        </button>
-                    ) : (
-                        <Link to="/login" className="profile-button" aria-label="Đăng nhập">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <circle cx="12" cy="8" r="3.5" />
-                                <path d="M5.5 20a6.5 6.5 0 0 1 13 0" />
-                            </svg>
-                        </Link>
-                    )}
                     <div className="language-picker">
                         <button
                             type="button"
@@ -131,8 +216,7 @@ function Header() {
                             aria-expanded={languageOpen}
                             onClick={() => setLanguageOpen((open) => !open)}
                         >
-                            <LanguageFlag language="vi" />
-                            <span>VI</span>
+                            <LanguageFlag language={language} />
                             <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" /></svg>
                         </button>
                         {languageOpen && (
@@ -159,6 +243,26 @@ function Header() {
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.6 8.6 0 1 0 20.5 15.2Z" /></svg>
                         )}
                     </button>
+                    {user ? (
+                        <button
+                            type="button"
+                            className="profile-button profile-button--user"
+                            aria-label={`Tài khoản: ${user.fullName}`}
+                            aria-haspopup="dialog"
+                            aria-controls="account-drawer"
+                            aria-expanded={drawerOpen}
+                            onClick={() => setDrawerOpen(true)}
+                        >
+                            <UserAvatar user={user} size={38} />
+                        </button>
+                    ) : (
+                        <Link to="/login" className="profile-button" aria-label="Đăng nhập">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="8" r="3.5" />
+                                <path d="M5.5 20a6.5 6.5 0 0 1 13 0" />
+                            </svg>
+                        </Link>
+                    )}
                 </div>
             </div>
             {user && <AccountDrawer open={drawerOpen} onClose={closeDrawer} />}
