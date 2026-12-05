@@ -6,6 +6,7 @@ import { preferences, usePreferences } from '../../hooks/usePreferences'
 import { effectivePrice, formatPrice } from '../../libs/format'
 import { catalogService } from '../../libs/services'
 import type { Product } from '../../libs/types'
+import { useToast } from '../common/Toast'
 import AccountDrawer from './AccountDrawer'
 import UserAvatar from '../common/UserAvatar'
 
@@ -36,6 +37,7 @@ function Header() {
     const user = useAppSelector((state) => state.auth.user)
     const cartCount = useAppSelector((state) => state.cart.items.length)
     const { language, theme } = usePreferences()
+    const { showToast } = useToast()
     const [languageOpen, setLanguageOpen] = useState(false)
     const [drawerOpen, setDrawerOpen] = useState(false)
     const [searchText, setSearchText] = useState(() =>
@@ -219,10 +221,10 @@ function Header() {
                         </button>
                         {languageOpen && (
                             <div className="language-menu" role="menu">
-                                <button type="button" role="menuitemradio" aria-checked={language === 'vi'} onClick={() => { preferences.setLanguage('vi'); setLanguageOpen(false) }}>
+                                <button type="button" role="menuitemradio" aria-checked={true} onClick={() => { preferences.setLanguage('vi'); setLanguageOpen(false) }}>
                                     <LanguageFlag language="vi" /> Tiếng Việt
                                 </button>
-                                <button type="button" role="menuitemradio" aria-checked={language === 'en'} onClick={() => { preferences.setLanguage('en'); setLanguageOpen(false) }}>
+                                <button type="button" role="menuitemradio" aria-checked={false} onClick={() => { setLanguageOpen(false); showToast('Tính năng chuyển đổi sang Tiếng Anh sắp ra mắt!', 'info') }}>
                                     <LanguageFlag language="en" /> English
                                 </button>
                             </div>
