@@ -1,11 +1,12 @@
 ﻿import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '../../app/hook'
-import { addToCart } from '../../app/slices/cartSlice'
+import { addToCart, setSelectedIds } from '../../app/slices/cartSlice'
 import { toggleFavorite } from '../../app/slices/favoritesSlice'
 import { selectIsOwned } from '../../app/slices/librarySlice'
 import { useToast } from './Toast'
 import type { Product } from '../../libs/types'
+import '../../styles/product-card.css'
 
 interface ProductCardProps {
     product: Product
@@ -20,6 +21,7 @@ const formatPrice = (price: number) =>
 function ProductCard({ product }: ProductCardProps) {
     const [imageError, setImageError] = useState(false)
     const dispatch = useAppDispatch()
+    const navigate = useNavigate()
     const { showToast } = useToast()
     const owned = useAppSelector(selectIsOwned(product.id))
     const isFavorite = useAppSelector((state) => state.favorites.items.some((item) => item.id === product.id))
@@ -78,10 +80,40 @@ function ProductCard({ product }: ProductCardProps) {
                     )}
                 </div>
                 <div className="product-card__actions">
-                    <Link className="product-card__details" to={`/products/${product.id}`}>Chi tiết</Link>
-                    {owned
-                        ? <Link className="product-card__owned-link" to="/profile?tab=da-mua">Tải về</Link>
-                        : <button type="button" onClick={() => { dispatch(addToCart(product)); showToast('Đã thêm sản phẩm vào giỏ hàng', 'success') }}>Thêm vào giỏ</button>}
+                    {owned ? (
+                        <>
+                            <Link className="product-card__details" to={`/products/${product.id}`}>Chi tiết</Link>
+                            <Link className="product-card__owned-link" to="/profile?tab=da-mua">Tải về</Link>
+                        </>
+                    ) : (
+                        <>
+                            <button
+                                type="button"
+                                className="product-card__buy-now"
+                                onClick={() => {
+                                    dispatch(addToCart(product))
+                                    dispatch(setSelectedIds([product.id])) // Mua ngay: chỉ thanh toán sản phẩm này
+                                    navigate('/checkout')
+                                }}
+                            >
+                                Mua ngay
+                            </button>
+                            <Link className="product-card__detail-text" to={`/products/${product.id}`}>Chi tiết</Link>
+                            <button
+                                type="button"
+                                className="product-card__icon-btn product-card__icon-btn--cart"
+                                aria-label="Thêm vào giỏ hàng"
+                                title="Thêm vào giỏ"
+                                onClick={() => { dispatch(addToCart(product)); showToast('Đã thêm sản phẩm vào giỏ hàng', 'success') }}
+                            >
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6" />
+                                    <circle cx="10" cy="20" r="1.2" />
+                                    <circle cx="18" cy="20" r="1.2" />
+                                </svg>
+                            </button>
+                        </>
+                    )}
                 </div>
             </div>
         </article>

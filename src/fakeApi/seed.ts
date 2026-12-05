@@ -29,6 +29,7 @@ export interface SeedUser {
     createdAt: string
     providers?: AuthProvider[]
     hasPassword?: boolean
+    avatar?: string | null
 }
 
 export const SEED_USERS: SeedUser[] = [

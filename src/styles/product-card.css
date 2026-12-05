@@ -1,0 +1,81 @@
+.product-card__actions .product-card__buy-now {
+    flex: 1 1 0;
+    min-height: 42px;
+    padding: 0 12px;
+    border: 1px solid var(--brand-coral);
+    border-radius: var(--radius-small);
+    background: var(--brand-coral);
+    color: #fff;
+    font-size: .95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease;
+}
+
+.product-card__actions .product-card__buy-now:hover {
+    background: var(--brand-coral-hover);
+    border-color: var(--brand-coral-hover);
+    color: #fff;
+}
+
+.product-card__actions .product-card__buy-now:focus-visible,
+.product-card__actions .product-card__detail-text:focus-visible,
+.product-card__actions .product-card__icon-btn:focus-visible {
+    outline: 3px solid var(--brand-blue-border);
+    outline-offset: 2px;
+}
+
+.product-card__actions .product-card__detail-text {
+    display: inline-flex;
+    flex: 1 1 0;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    border: 1px solid var(--brand-blue-border);
+    border-radius: var(--radius-small);
+    background: var(--surface);
+    color: var(--brand-blue);
+    font-size: .95rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .15s ease, border-color .15s ease;
+}
+
+.product-card__actions .product-card__detail-text:hover {
+    background: var(--brand-blue-soft);
+    border-color: var(--brand-blue);
+}
+
+.product-card__actions .product-card__icon-btn {
+    display: inline-grid;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    min-height: 42px;
+    margin: 0;
+    padding: 0;
+    place-items: center;
+    border: 1px solid var(--brand-blue);
+    border-radius: var(--radius-small);
+    background: var(--brand-blue);
+    color: #fff;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease;
+}
+
+.product-card__actions .product-card__icon-btn:hover {
+    background: var(--brand-blue-dark);
+    border-color: var(--brand-blue-dark);
+    color: #fff;
+}
+
+.product-card__actions .product-card__icon-btn svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}

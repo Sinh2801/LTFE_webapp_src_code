@@ -1,6 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
 import { useAppSelector } from '../../app/hook'
-import { useTranslation } from '../../libs/i18n'
 
 interface BreadcrumbItem {
     label: string
@@ -10,50 +9,51 @@ interface BreadcrumbItem {
 function BreadcrumbBar() {
     const { pathname } = useLocation()
     const productDetail = useAppSelector((state) => state.products.detail)
-    const { t } = useTranslation()
 
     if (pathname === '/') return null
 
     let items: BreadcrumbItem[] = []
 
     if (pathname === '/products') {
-        items = [{ label: t('bc_products') }]
+        items = [{ label: 'Sản phẩm' }]
     } else if (pathname.startsWith('/products/')) {
         items = [
-            { label: t('bc_products'), path: '/products' },
-            { label: productDetail?.title || t('bc_product_detail') }
+            { label: 'Sản phẩm', path: '/products' },
+            { label: productDetail?.title || 'Chi tiết sản phẩm' }
         ]
     } else if (pathname === '/cart') {
-        items = [{ label: t('bc_cart') }]
+        items = [{ label: 'Giỏ hàng' }]
     } else if (pathname === '/checkout') {
         items = [
-            { label: t('bc_cart'), path: '/cart' },
-            { label: t('bc_checkout') }
+            { label: 'Giỏ hàng', path: '/cart' },
+            { label: 'Thanh toán' }
         ]
     } else if (pathname === '/favorites') {
-        items = [{ label: t('bc_favorites') }]
+        items = [{ label: 'Mã nguồn yêu thích' }]
     } else if (pathname === '/profile') {
-        items = [{ label: t('bc_profile') }]
+        items = [{ label: 'Tài khoản' }]
     } else if (pathname.startsWith('/orders/')) {
         items = [
-            { label: t('bc_profile'), path: '/profile' },
-            { label: t('bc_orders') }
+            { label: 'Tài khoản', path: '/profile' },
+            { label: 'Chi tiết đơn hàng' }
         ]
     } else if (pathname === '/chinh-sach') {
-        items = [{ label: t('bc_policy') }]
+        items = [{ label: 'Chính sách' }]
+    } else if (pathname === '/lien-he') {
+        items = [{ label: 'Liên hệ' }]
     } else {
-        items = [{ label: t('bc_page') }]
+        items = [{ label: 'Trang' }]
     }
 
     return (
-        <nav className="breadcrumb-bar" aria-label="Breadcrumb">
+        <nav className="breadcrumb-bar" aria-label="Đường dẫn">
             <div className="breadcrumb-container">
                 <Link to="/" className="breadcrumb-home">
                     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
                         <polyline points="9 22 9 12 15 12 15 22" />
                     </svg>
-                    <span>{t('bc_home')}</span>
+                    <span>Trang chủ</span>
                 </Link>
 
                 {items.map((item, index) => {

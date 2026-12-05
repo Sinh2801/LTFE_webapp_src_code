@@ -12,6 +12,7 @@ export interface User {
     createdAt: string
     providers?: AuthProvider[]
     hasPassword?: boolean
+    avatar?: string | null
 }
 
 export interface AuthResponse {

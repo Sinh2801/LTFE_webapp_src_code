@@ -1,10 +1,11 @@
-import { useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { useAppDispatch, useAppSelector } from '../../app/hook'
-import { signOut } from '../../app/slices/authSlice'
+import { useAppSelector } from '../../app/hook'
 import sourceCodeLogo from '../../assets/sourcecode-logo.png'
 import { preferences, usePreferences } from '../../hooks/usePreferences'
-import { useTranslation } from '../../libs/i18n'
+import { useToast } from '../common/Toast'
+import AccountDrawer from './AccountDrawer'
+import UserAvatar from '../common/UserAvatar'
 
 function LanguageFlag({ language }: { language: 'vi' | 'en' }) {
     if (language === 'vi') {
@@ -28,25 +29,29 @@ function LanguageFlag({ language }: { language: 'vi' | 'en' }) {
 }
 
 function Header() {
-    const dispatch = useAppDispatch()
     const navigate = useNavigate()
     const location = useLocation()
     const user = useAppSelector((state) => state.auth.user)
     const cartCount = useAppSelector((state) => state.cart.items.length)
-    const { theme } = usePreferences()
-    const { t, language } = useTranslation()
+    const { language, theme } = usePreferences()
+    const { showToast } = useToast()
     const [languageOpen, setLanguageOpen] = useState(false)
+    const [drawerOpen, setDrawerOpen] = useState(false)
     const darkMode = theme === 'dark'
+    const closeDrawer = useCallback(() => setDrawerOpen(false), [])
+
+    useEffect(() => {
+        setDrawerOpen(false)
+    }, [location.pathname, location.search])
+
+    useEffect(() => {
+        if (language !== 'vi') preferences.setLanguage('vi')
+    }, [language])
 
     function handleSearch(event: FormEvent<HTMLFormElement>) {
         event.preventDefault()
         const query = String(new FormData(event.currentTarget).get('q') ?? '').trim()
         navigate(query ? `/products?q=${encodeURIComponent(query)}` : '/products')
-    }
-
-    async function handleSignOut() {
-        await dispatch(signOut())
-        navigate('/')
     }
 
     return (
@@ -58,11 +63,11 @@ function Header() {
                 </Link>
 
                 <nav className="main-nav">
-                    <NavLink to="/" end className={({ isActive }) => isActive ? 'active' : undefined}>{t('nav_home')}</NavLink>
-                    <NavLink to="/products" className={({ isActive }) => isActive ? 'active' : undefined}>{t('nav_products')}</NavLink>
-                    <NavLink to="/chinh-sach" className={({ isActive }) => isActive ? 'active' : undefined}>{t('nav_policy')}</NavLink>
-                    <a href="/#gioi-thieu">{t('nav_about')}</a>
-                    <a href="/#lien-he">{t('nav_contact')}</a>
+                    <NavLink to="/" end className={({ isActive }) => isActive ? 'active' : undefined}>Trang chủ</NavLink>
+                    <NavLink to="/products" className={({ isActive }) => isActive ? 'active' : undefined}>Sản phẩm</NavLink>
+                    <NavLink to="/chinh-sach" className={({ isActive }) => isActive ? 'active' : undefined}>Chính sách</NavLink>
+                    <NavLink to="/gioi-thieu" className={({ isActive }) => isActive ? 'active' : undefined}>Giới thiệu</NavLink>
+                    <a href="/#lien-he">Liên hệ</a>
                 </nav>
 
                 <form className="header-search-wrap" onSubmit={handleSearch}>
@@ -71,11 +76,11 @@ function Header() {
                         className="header-search"
                         type="search"
                         name="q"
-                        aria-label={t('search_aria')}
-                        placeholder={t('search_placeholder')}
+                        aria-label="Tìm kiếm mã nguồn"
+                        placeholder="Tìm kiếm"
                         defaultValue={location.pathname === '/products' ? new URLSearchParams(location.search).get('q') ?? '' : ''}
                     />
-                    <button className="header-search-submit" type="submit" aria-label={t('search_aria')}>
+                    <button className="header-search-submit" type="submit" aria-label="Tìm kiếm">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <circle cx="10.8" cy="10.8" r="6.5" />
                             <path d="m16 16 4.5 4.5" />
@@ -84,12 +89,12 @@ function Header() {
                 </form>
 
                 <div className="header-actions">
-                    <Link to="/favorites" className="favorite-button" aria-label={t('fav_tooltip')} title={t('fav_tooltip')}>
+                    <Link to="/favorites" className="favorite-button" aria-label="Sản phẩm yêu thích">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M20.8 8.8c0 5.2-8.8 10.2-8.8 10.2S3.2 14 3.2 8.8A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z" />
                         </svg>
                     </Link>
-                    <Link to="/cart" className="cart-button" aria-label={t('cart_tooltip')} title={t('cart_tooltip')}>
+                    <Link to="/cart" className="cart-button">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6" />
                             <circle cx="10" cy="20" r="1.2" />
@@ -98,17 +103,19 @@ function Header() {
                         <span className="cart-count">{cartCount}</span>
                     </Link>
                     {user ? (
-                        <>
-                            <Link to="/profile" className="profile-button" aria-label={`${t('profile_tooltip')} ${user.fullName}`} title={user.fullName}>
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <circle cx="12" cy="8" r="3.5" />
-                                    <path d="M5.5 20a6.5 6.5 0 0 1 13 0" />
-                                </svg>
-                            </Link>
-                            <button type="button" className="btn-register" onClick={handleSignOut}>{t('logout')}</button>
-                        </>
+                        <button
+                            type="button"
+                            className="profile-button profile-button--user"
+                            aria-label={`Tài khoản: ${user.fullName}`}
+                            aria-haspopup="dialog"
+                            aria-controls="account-drawer"
+                            aria-expanded={drawerOpen}
+                            onClick={() => setDrawerOpen(true)}
+                        >
+                            <UserAvatar user={user} size={40} />
+                        </button>
                     ) : (
-                        <Link to="/login" className="profile-button" aria-label={t('login')} title={t('login')}>
+                        <Link to="/login" className="profile-button" aria-label="Đăng nhập">
                             <svg viewBox="0 0 24 24" aria-hidden="true">
                                 <circle cx="12" cy="8" r="3.5" />
                                 <path d="M5.5 20a6.5 6.5 0 0 1 13 0" />
@@ -119,21 +126,21 @@ function Header() {
                         <button
                             type="button"
                             className="language-trigger"
-                            aria-label={t('lang_picker')}
+                            aria-label="Chọn ngôn ngữ"
                             aria-haspopup="menu"
                             aria-expanded={languageOpen}
                             onClick={() => setLanguageOpen((open) => !open)}
                         >
-                            <LanguageFlag language={language} />
-                            <span>{language === 'vi' ? 'VI' : 'EN'}</span>
+                            <LanguageFlag language="vi" />
+                            <span>VI</span>
                             <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" /></svg>
                         </button>
                         {languageOpen && (
                             <div className="language-menu" role="menu">
-                                <button type="button" role="menuitemradio" aria-checked={language === 'vi'} onClick={() => { preferences.setLanguage('vi'); setLanguageOpen(false) }}>
+                                <button type="button" role="menuitemradio" aria-checked={true} onClick={() => { preferences.setLanguage('vi'); setLanguageOpen(false) }}>
                                     <LanguageFlag language="vi" /> Tiếng Việt
                                 </button>
-                                <button type="button" role="menuitemradio" aria-checked={language === 'en'} onClick={() => { preferences.setLanguage('en'); setLanguageOpen(false) }}>
+                                <button type="button" role="menuitemradio" aria-checked={false} onClick={() => { setLanguageOpen(false); showToast('Tính năng chuyển đổi sang Tiếng Anh sắp ra mắt!', 'info') }}>
                                     <LanguageFlag language="en" /> English
                                 </button>
                             </div>
@@ -142,8 +149,8 @@ function Header() {
                     <button
                         type="button"
                         className="theme-toggle"
-                        aria-label={darkMode ? t('theme_light') : t('theme_dark')}
-                        title={darkMode ? t('theme_light') : t('theme_dark')}
+                        aria-label={darkMode ? 'Bật giao diện sáng' : 'Bật giao diện tối'}
+                        title={darkMode ? 'Giao diện sáng' : 'Giao diện tối'}
                         onClick={() => preferences.setTheme(darkMode ? 'light' : 'dark')}
                     >
                         {darkMode ? (
@@ -154,6 +161,7 @@ function Header() {
                     </button>
                 </div>
             </div>
+            {user && <AccountDrawer open={drawerOpen} onClose={closeDrawer} />}
         </header>
     );
 }

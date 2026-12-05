@@ -32,6 +32,9 @@ const cartSlice = createSlice({
             if (!state.items.some((p) => p.id === action.payload.id)) {
                 state.items.push(action.payload)
             }
+            if (!state.selectedIdx.includes(action.payload.id)) {
+                state.selectedIdx.push(action.payload.id)
+            }
         },
         removeFromCart: (state, action: PayloadAction<string>) => {
             state.items = state.items.filter((p) => p.id !== action.payload)
