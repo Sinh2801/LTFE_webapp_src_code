@@ -116,6 +116,9 @@ export interface Order {
     userId: string
     items: OrderItem[]
     total: number
+    subtotal?: number
+    discountAmount?: number
+    voucherCode?: string | null
     status: OrderStatus
     paymentMethod: PaymentMethod | null
     createdAt: string
@@ -180,4 +183,28 @@ export interface Toast {
     id: number
     type: ToastType
     message: string
+}
+
+export type VoucherDiscountType = 'percent' | 'fixed'
+
+export interface Voucher {
+    id: string
+    code: string
+    title: string
+    description: string
+    discountType: VoucherDiscountType
+    discountValue: number
+    maxDiscount?: number
+    minOrderAmount: number
+    usageLimit: number
+    usedCount: number
+    expiresAt: string
+    active: boolean
+}
+
+export interface VoucherValidationResult {
+    voucher: Voucher
+    subtotal: number
+    discountAmount: number
+    finalTotal: number
 }

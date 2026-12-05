@@ -1,9 +1,9 @@
-import type { Category, MailMessage, Product, Order, OrderStatus, PaymentMethod, Review, WarrantyStatus, WarrantyType } from '../libs/types'
-import { SEED_CATEGORIES, SEED_PRODUCTS, SEED_USERS, SEED_ORDERS, makeSeedReviews, type SeedUser } from './seed'
+import type { Category, MailMessage, Product, Order, OrderStatus, PaymentMethod, Review, WarrantyStatus, Voucher, WarrantyType } from '../libs/types'
+import { SEED_CATEGORIES, SEED_PRODUCTS, SEED_USERS, SEED_ORDERS, SEED_VOUCHERS, makeSeedReviews, type SeedUser } from './seed'
 
 const DB_KEY = 'fakeDb'
-const DB_VERSION = 22
-const COMPATIBLE_VERSION = 21
+const DB_VERSION = 23
+const COMPATIBLE_VERSION = 22
 
 export interface FakeProduct extends Product {
     previewFileId?: string
@@ -16,6 +16,9 @@ export interface StoredOrder {
     id: string
     userId: string
     items: Order['items']
+    subtotal?: number
+    discountAmount?: number
+    voucherCode?: string | null
     total: number
     status: OrderStatus
     paymentMethod: PaymentMethod | null
@@ -74,6 +77,7 @@ export interface FakeDb {
     categories: Category[]
     reviews: Review[]
     downloads: DownloadLog[]
+    vouchers: Voucher[]
     tickets: StoredTicket[]
     sessionExpiry: Record<string, number>
     loginAttempts: Record<string, LoginAttempt>
@@ -87,6 +91,7 @@ function seedDb(): FakeDb {
         seq: 100,
         users: SEED_USERS.map((u) => ({ ...u })),
         sessions: {},
+        vouchers: SEED_VOUCHERS.map((v) => ({ ...v })),
         products: SEED_PRODUCTS.map((p: Product) => ({ ...p })),
         orders: SEED_ORDERS.map((o) => ({ ...o, items: o.items.map((i) => ({ ...i })), payOutcome: null, payResolveAt: null })),
         categories: SEED_CATEGORIES.map((c: Category) => ({ ...c })),
@@ -119,6 +124,7 @@ export function loadDb(): FakeDb {
                     seq: typeof parsed.seq === 'number' ? parsed.seq : 100,
                     users: Array.isArray(parsed.users) ? parsed.users : [],
                     orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+                    vouchers: Array.isArray(parsed.vouchers) ? parsed.vouchers : SEED_VOUCHERS.map((v) => ({ ...v })),
                     sessions: parsed.sessions && typeof parsed.sessions === 'object' ? parsed.sessions : {},
                     products: Array.isArray(parsed.products) ? parsed.products : SEED_PRODUCTS.map((p: Product) => ({ ...p })),
                     categories: Array.isArray(parsed.categories)
@@ -134,6 +140,10 @@ export function loadDb(): FakeDb {
                 }
                 let changed = parsed.version !== DB_VERSION
                 if (!Array.isArray(parsed.reviews)) changed = true
+                if (!Array.isArray(parsed.vouchers) || parsed.vouchers.length === 0) {
+                    db.vouchers = SEED_VOUCHERS.map((v) => ({ ...v }))
+                    changed = true
+                }
                 for (const order of SEED_ORDERS) {
                     if (!db.orders.some((item) => item.id === order.id)) {
                         db.orders.push({ ...order, items: order.items.map((i) => ({ ...i })), payOutcome: null, payResolveAt: null })

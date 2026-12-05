@@ -1,4 +1,4 @@
-import type {AuthProvider, Category, Order, Product, Review, UserRole} from '../libs/types'
+import type {AuthProvider, Category, Order, Product, Review, UserRole, Voucher} from '../libs/types'
 import { DAY_MS } from '../libs/warranty'
 import ecommerceCategoryImage from '../assets/category-ecommerce.png'
 import managementCategoryImage from '../assets/category-management.png'
@@ -373,6 +373,63 @@ const COMMENTS_4 = [
     'Chất lượng tốt, chỉ cần chỉnh thêm một vài chỗ cho hợp dự án của mình.',
     'Code ổn, mong có thêm ghi chú trong phần xử lý nâng cao.',
     'Giao diện đẹp, cài đặt hơi lâu do phải cấu hình biến môi trường.',
+]
+
+export const SEED_VOUCHERS: Voucher[] = [
+    {
+        id: 'vc-welcome10',
+        code: 'WELCOME10',
+        title: 'Giảm 10% cho đơn hàng đầu tiên',
+        description: 'Giảm 10% tổng giá trị đơn hàng, tối đa 150.000 đ.',
+        discountType: 'percent',
+        discountValue: 10,
+        maxDiscount: 150000,
+        minOrderAmount: 0,
+        usageLimit: 100,
+        usedCount: 12,
+        expiresAt: '2027-12-31T23:59:59.000Z',
+        active: true,
+    },
+    {
+        id: 'vc-giam100k',
+        code: 'GIAM100K',
+        title: 'Giảm trực tiếp 100.000 đ',
+        description: 'Áp dụng cho đơn hàng từ 500.000 đ trở lên.',
+        discountType: 'fixed',
+        discountValue: 100000,
+        minOrderAmount: 500000,
+        usageLimit: 50,
+        usedCount: 5,
+        expiresAt: '2027-12-31T23:59:59.000Z',
+        active: true,
+    },
+    {
+        id: 'vc-hetluot',
+        code: 'HETLUOT',
+        title: 'Mã ưu đãi giới hạn (Đã hết lượt)',
+        description: 'Dùng để kiểm thử thông báo khi mã hết lượt sử dụng.',
+        discountType: 'fixed',
+        discountValue: 50000,
+        minOrderAmount: 0,
+        usageLimit: 10,
+        usedCount: 10,
+        expiresAt: '2027-12-31T23:59:59.000Z',
+        active: true,
+    },
+    {
+        id: 'vc-hethan',
+        code: 'HETHAN',
+        title: 'Mã khuyến mãi cũ (Đã hết hạn)',
+        description: 'Dùng để kiểm thử thông báo khi mã quá hạn.',
+        discountType: 'percent',
+        discountValue: 20,
+        maxDiscount: 200000,
+        minOrderAmount: 0,
+        usageLimit: 100,
+        usedCount: 1,
+        expiresAt: '2025-01-01T00:00:00.000Z',
+        active: true,
+    },
 ]
 
 export function makeSeedReviews(): Review[] {

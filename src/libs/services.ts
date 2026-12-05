@@ -1,7 +1,9 @@
+// @ts-ignore
+
 import { api, downloadFile } from './apiClient'
 import type {
     AuthResponse, Category, ForgotPasswordResult, LibraryItem, MailMessage, Order, PaginatedResult, PaymentMethod,
-    Product, ProductQuery, Review, ReviewSummary, SocialProvider, User, WarrantyTicket, WarrantyType,
+    Product, ProductQuery, Review, ReviewSummary, SocialProvider, User, WarrantyTicket, WarrantyType, VoucherValidationResult,
 } from './types'
 
 export const authService = {
@@ -44,13 +46,21 @@ export const catalogService = {
     updateReview: (reviewId: string, body: { rating: number; comment: string }) =>
         api.put<Review>(`/reviews/${encodeURIComponent(reviewId)}`, body),
 }
-
 export const orderService = {
     list: () => api.get<Order[]>('/orders'),
     get: (id: string) => api.get<Order>(`/orders/${encodeURIComponent(id)}`),
-    create: (productIds: string[]) => api.post<Order>('/orders', { productIds }),
+    create: (productIds: string[], voucherCode?: string) =>
+        api.post<Order>('/orders', {
+            productIds,
+            ...(voucherCode ? { voucherCode } : {}),
+        }),
     pay: (id: string, method: PaymentMethod) =>
         api.post<Order>(`/orders/${encodeURIComponent(id)}/pay`, { method }),
+}
+
+export const voucherService = {
+    validate: (code: string, productIds: string[]) =>
+        api.post<VoucherValidationResult>('/vouchers/validate', { code, productIds }),
 }
 
 export const libraryService = {
