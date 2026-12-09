@@ -26,6 +26,7 @@ function HomePage() {
         () => queryProducts(catalog.data ?? [], { featured: true, limit: 6, sort: 'popular' }).items,
         [catalog.data]
     )
+    useEffect(() => { document.title = 'Trang Chủ | SourceCodeTST' }, [])
     const latestProducts = useMemo(
         () => queryProducts(catalog.data ?? [], { page: 1, limit: 12, sort: 'newest' }).items,
         [catalog.data]
