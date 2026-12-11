@@ -17,6 +17,7 @@ const sorts: { value: ProductSort; label: string }[] = [
 ]
 
 function ProductsPage() {
+    useEffect(() => { document.title = 'Sản phẩm | SourceCodeTST' }, [])
     const dispatch = useAppDispatch()
     const categories = useAppSelector((state) => state.categories.items)
     const [params, setParams] = useSearchParams()

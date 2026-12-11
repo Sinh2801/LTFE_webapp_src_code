@@ -64,11 +64,7 @@ function CartPage() {
                 </div>
 
                 {cartItems.length > 0 && (
-                    <button
-                        type="button"
-                        className="btn-clear-all"
-                        onClick={clearAll}
-                    >
+                    <button type="button" className="btn-clear-all" onClick={clearAll}>
                         Xóa tất cả
                     </button>
                 )}
@@ -77,14 +73,7 @@ function CartPage() {
             {cartItems.length === 0 ? (
                 <div className="empty-state">
                     <div className="empty-state__icon" aria-hidden="true">
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.6"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                             <circle cx="9" cy="21" r="1" />
                             <circle cx="20" cy="21" r="1" />
                             <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
@@ -111,19 +100,8 @@ function CartPage() {
                                     </strong>{' '}
                                     Hệ thống tự động bỏ chọn các mã này.
                                 </div>
-                                <button
-                                    type="button"
-                                    className="cart-alert__btn"
-                                    onClick={() =>
-                                        dispatch(
-                                            removeManyFromCart(
-                                                ownedInCart.map(
-                                                    (item) => item.id,
-                                                ),
-                                            ),
-                                        )
-                                    }
-                                >
+                                <button type="button" className="cart-alert__btn" onClick={() =>
+                                        dispatch(removeManyFromCart(ownedInCart.map((item) => item.id,),),)}>
                                     Xóa các mã đã sở hữu
                                 </button>
                             </div>
@@ -133,20 +111,13 @@ function CartPage() {
                             {selectableItems.length > 0 && (
                                 <div className="cart-select-bar">
                                     <label className="cart-checkbox cart-checkbox--all">
-                                        <input
-                                            type="checkbox"
-                                            checked={allSelectableChecked}
-                                            onChange={handleToggleAll}
-                                        />
+                                        <input type="checkbox" checked={allSelectableChecked} onChange={handleToggleAll}/>
                                         <span>
                                             Chọn tất cả ({selectedItems.length}/
                                             {selectableItems.length})
                                         </span>
                                     </label>
-                                    <Link
-                                        to="/products"
-                                        className="cart-continue-link"
-                                    >
+                                    <Link to="/products" className="cart-continue-link">
                                         Chọn thêm mã nguồn
                                     </Link>
                                 </div>
@@ -154,11 +125,7 @@ function CartPage() {
 
                             <div className="cart-items__list">
                                 {cartItems.map((item) => (
-                                    <CartItem
-                                        key={item.id}
-                                        item={item}
-                                        checked={selectedIds.includes(item.id)}
-                                        onToggle={(id) =>
+                                    <CartItem key={item.id} item={item} checked={selectedIds.includes(item.id)} onToggle={(id) =>
                                             dispatch(toggleSelectItem(id))
                                         }
                                     />
@@ -167,7 +134,6 @@ function CartPage() {
                         </div>
                     </div>
 
-                    {/* Giữ nguyên hoàn toàn phần thanh toán bên phải */}
                     <div className="cart-summary">
                         <div className="summary-row">
                             <span>Đã chọn:</span>
@@ -187,22 +153,14 @@ function CartPage() {
                             </span>
                         </div>
 
-                        <button
-                            className="btn-checkout"
-                            disabled={selectedItems.length === 0}
-                            onClick={() => navigate('/checkout')}
-                        >
-                            {user
-                                ? `Tiến hành thanh toán (${selectedItems.length})`
-                                : 'Đăng nhập để thanh toán'}
+                        <button className="btn-checkout" disabled={selectedItems.length === 0} onClick={() => navigate('/checkout')}>
+                            {user ? `Tiến hành thanh toán (${selectedItems.length})` : 'Đăng nhập để thanh toán'}
                         </button>
 
-                        {!user && (
-                            <p className="cart-guest-note">
+                        {!user && (<p className="cart-guest-note">
                                 Bạn có thể giữ giỏ hàng khi chưa đăng nhập. Hệ
                                 thống sẽ yêu cầu đăng nhập ở bước thanh toán.
-                            </p>
-                        )}
+                            </p>)}
 
                         <ul className="cart-perks">
                             <li>Mua một lần, tải lại không giới hạn</li>
