@@ -8,6 +8,7 @@ export interface User {
     id: string
     fullName: string
     email: string
+    avatar: string
     role: UserRole
     createdAt: string
     providers?: AuthProvider[]
@@ -207,4 +208,14 @@ export interface VoucherValidationResult {
     subtotal: number
     discountAmount: number
     finalTotal: number
+}
+
+export type ChatRole = 'user' | 'bot'
+
+export interface ChatMessage {
+    id: string
+    role: ChatRole
+    text: string
+    createdAt: string
+    error?: boolean
 }

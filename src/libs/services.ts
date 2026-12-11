@@ -1,8 +1,7 @@
-// @ts-ignore
-
 import { api, downloadFile } from './apiClient'
+import { CHAT_URL } from './productApi'
 import type {
-    AuthResponse, Category, ForgotPasswordResult, LibraryItem, MailMessage, Order, PaginatedResult, PaymentMethod,
+    AuthResponse, Category, ChatMessage, ForgotPasswordResult, LibraryItem, MailMessage, Order, PaginatedResult, PaymentMethod,
     Product, ProductQuery, Review, ReviewSummary, SocialProvider, User, WarrantyTicket, WarrantyType, VoucherValidationResult,
 } from './types'
 
@@ -73,4 +72,19 @@ export const warrantyService = {
     list: () => api.get<WarrantyTicket[]>('/warranty-requests'),
     create: (body: { productId: string; type: WarrantyType; description: string }) =>
         api.post<WarrantyTicket>('/warranty-requests', body),
+}
+
+export const chatService = {
+    async send(messages: Pick<ChatMessage, 'role' | 'text'>[]): Promise<string> {
+        const res = await fetch(CHAT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ messages }),
+        })
+        const json = await res.json()
+        if (!res.ok || !json.success) {
+            throw new Error(json.message || 'Không thể kết nối tới trợ lý AI')
+        }
+        return json.data.reply as string
+    },
 }
