@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { useAppSelector } from '../app/hook'
 import PageBanner, { type BannerVariant } from '../components/common/PageBanner'
 import { useToast } from '../components/common/Toast'
@@ -72,11 +72,13 @@ function ChannelIcon({ type }: { type: string }) {
 function ContactPage() {
     const user = useAppSelector((state) => state.auth.user)
     const { showToast } = useToast()
+    const location = useLocation()
+    const prefill = (location.state ?? {}) as { topic?: string; message?: string }
     const [values, setValues] = useState<ContactValues>({
         fullName: user?.fullName ?? '',
         email: user?.email ?? '',
-        topic: '',
-        message: '',
+        topic: prefill.topic && TOPICS.includes(prefill.topic) ? prefill.topic : '',
+        message: prefill.message ?? '',
     })
     const [errors, setErrors] = useState<ContactErrors>({})
     const [sending, setSending] = useState(false)
