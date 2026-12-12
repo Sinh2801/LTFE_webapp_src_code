@@ -288,5 +288,127 @@
       "previewVideo": "/videos/pokemon.mp4",
       "videoUrl": "https://drive.google.com/file/d/1uuWMeE-jjbEfxQz2d4-YXTDT8giA3Ekl/view"
     }
+  ],
+  "buildModules": [
+    {
+      "id": "mod-google-login",
+      "name": "Đăng nhập Google",
+      "description": "Cho phép người dùng đăng nhập bằng tài khoản Google chỉ với một chạm.",
+      "price": 150000,
+      "technologies": [
+        "Firebase Auth"
+      ],
+      "requires": []
+    },
+    {
+      "id": "mod-payment-wallet",
+      "name": "Thanh toán ví điện tử",
+      "description": "Tích hợp cổng thanh toán ví (MoMo, ZaloPay) cho đơn hàng trực tuyến.",
+      "price": 250000,
+      "technologies": [
+        "REST API",
+        "Webhook"
+      ],
+      "requires": []
+    },
+    {
+      "id": "mod-multilang",
+      "name": "Đa ngôn ngữ",
+      "description": "Chuyển đổi giao diện giữa tiếng Việt và tiếng Anh, lưu lựa chọn của người dùng.",
+      "price": 120000,
+      "technologies": [
+        "i18n"
+      ],
+      "requires": []
+    },
+    {
+      "id": "mod-maps",
+      "name": "Bản đồ & chỉ đường",
+      "description": "Hiển thị vị trí cửa hàng hoặc chi nhánh trên bản đồ.",
+      "price": 180000,
+      "technologies": [
+        "Google Maps API"
+      ],
+      "requires": []
+    },
+    {
+      "id": "mod-dark-mode",
+      "name": "Chế độ tối",
+      "description": "Giao diện sáng/tối, tự theo cài đặt của hệ điều hành.",
+      "price": 50000,
+      "technologies": [
+        "CSS Variables"
+      ],
+      "requires": []
+    },
+    {
+      "id": "mod-analytics",
+      "name": "Báo cáo thống kê",
+      "description": "Biểu đồ doanh thu và số đơn hàng theo tháng.",
+      "price": 220000,
+      "technologies": [
+        "Chart.js"
+      ],
+      "requires": []
+    },
+    {
+      "id": "mod-push",
+      "name": "Thông báo đẩy",
+      "description": "Gửi thông báo khi có đơn mới hoặc khuyến mãi. Cần đăng nhập Google để gắn thiết bị.",
+      "price": 200000,
+      "technologies": [
+        "Firebase Cloud Messaging"
+      ],
+      "requires": [
+        "mod-google-login"
+      ]
+    },
+    {
+      "id": "mod-export",
+      "name": "Xuất PDF & Excel",
+      "description": "Xuất báo cáo và hóa đơn ra PDF hoặc Excel. Cần module báo cáo thống kê.",
+      "price": 160000,
+      "technologies": [
+        "jsPDF",
+        "SheetJS"
+      ],
+      "requires": [
+        "mod-analytics"
+      ]
+    }
+  ],
+  "supportPlans": [
+    {
+      "id": "support-setup",
+      "name": "Cài đặt cơ bản",
+      "description": "Hướng dẫn cài đặt và chạy project trên máy của bạn qua video.",
+      "price": 300000
+    },
+    {
+      "id": "support-warranty",
+      "name": "Cài đặt + bảo hành 6 tháng",
+      "description": "Cài đặt giúp bạn và sửa lỗi phát sinh trong 6 tháng.",
+      "price": 600000
+    },
+    {
+      "id": "support-premium",
+      "name": "Hỗ trợ ưu tiên 3 tháng",
+      "description": "Hỗ trợ trực tiếp, ưu tiên xử lý trong 3 tháng sau khi mua.",
+      "price": 1200000
+    }
+  ],
+  "licenseTiers": [
+    {
+      "id": "personal",
+      "name": "Cá nhân",
+      "description": "Học tập hoặc dự án cá nhân. Không dùng cho mục đích thương mại.",
+      "price": 0
+    },
+    {
+      "id": "commercial",
+      "name": "Thương mại",
+      "description": "Dự án có doanh thu. Không giới hạn số dự án và số người dùng cuối.",
+      "price": 500000
+    }
   ]
 }
