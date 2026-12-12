@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import Header from './Header';
 import BreadcrumbBar from './BreadcrumbBar';
 import Footer from './Footer';
+import ChatWidget from "./ChatWidget";
 import ScrollToTopButton from '../common/ScrollToTopButton';
 
 function MainLayout() {
@@ -22,6 +23,7 @@ function MainLayout() {
 
             <Footer />
             <ScrollToTopButton />
+            <ChatWidget />
         </>
     );
 }
