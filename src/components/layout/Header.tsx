@@ -4,7 +4,7 @@ import { useAppSelector } from '../../app/hook'
 import sourceCodeLogo from '../../assets/sourcecode-logo.png'
 import { preferences, usePreferences } from '../../hooks/usePreferences'
 import { effectivePrice, formatPrice } from '../../libs/format'
-import { catalogService } from '../../libs/services'
+import { PRODUCTS_URL, queryProducts } from '../../libs/productApi'
 import type { Product } from '../../libs/types'
 import { useToast } from '../common/Toast'
 import AccountDrawer from './AccountDrawer'
@@ -71,9 +71,13 @@ function Header() {
         if (!keyword) return
 
         let cancelled = false
+        const controller = new AbortController()
         const timer = window.setTimeout(async () => {
             try {
-                const result = await catalogService.products({ q: keyword, limit: 5 })
+                const res = await fetch(PRODUCTS_URL, { signal: controller.signal })
+                if (!res.ok) throw new Error('Không thể tải sản phẩm')
+                const products: Product[] = await res.json()
+                const result = queryProducts(products, { q: keyword, limit: 5 })
                 if (!cancelled) {
                     setSuggestions(result.items)
                 }
@@ -90,6 +94,7 @@ function Header() {
 
         return () => {
             cancelled = true
+            controller.abort()
             window.clearTimeout(timer)
         }
     }, [searchText])

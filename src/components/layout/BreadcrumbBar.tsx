@@ -42,8 +42,18 @@ function BreadcrumbBar() {
         ]
     } else if (pathname === '/chinh-sach') {
         items = [{ label: 'Chính sách' }]
+    } else if (pathname === '/gioi-thieu') {
+        items = [{ label: 'Giới thiệu' }]
+    } else if (pathname === '/lien-he') {
+        items = [{ label: 'Liên hệ' }]
+    } else if (pathname === '/login') {
+        items = [{ label: 'Đăng nhập' }]
+    } else if (pathname === '/register') {
+        items = [{ label: 'Đăng ký' }]
+    } else if (pathname === '/forgot-password') {
+        items = [{ label: 'Quên mật khẩu' }]
     } else {
-        items = [{ label: 'Trang' }]
+        items = [{ label: 'Không tìm thấy trang' }]
     }
 
     return (
