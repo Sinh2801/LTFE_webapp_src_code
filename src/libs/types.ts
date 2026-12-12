@@ -8,7 +8,7 @@ export interface User {
     id: string
     fullName: string
     email: string
-    avatar: string
+    avatar?: string | null
     role: UserRole
     createdAt: string
     providers?: AuthProvider[]

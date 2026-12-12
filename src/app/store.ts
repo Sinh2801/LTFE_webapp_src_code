@@ -8,6 +8,7 @@ import orderReducer from './slices/orderSlice'
 import favoritesReducer, { saveFavorites } from './slices/favoritesSlice'
 import reviewReducer from './slices/reviewSlice'
 import warrantyReducer from './slices/warrantySlice'
+import builderReducer from './slices/builderSlice'
 
 export const store = configureStore({
     reducer: {
@@ -19,6 +20,7 @@ export const store = configureStore({
         favorites: favoritesReducer,
         reviews: reviewReducer,
         warranty: warrantyReducer,
+        builder: builderReducer,
     },
 })
 

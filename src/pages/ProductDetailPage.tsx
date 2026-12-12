@@ -9,6 +9,7 @@ import { Stars } from '../components/common/Stars'
 import BuyBox from '../components/product/BuyBox'
 import type { DetailTab } from '../components/product/BuyBox'
 import ProductTabs from '../components/product/ProductTabs'
+import PackageBuilder from '../components/product/PackageBuilder'
 import { Download } from 'lucide-react';
 
 
@@ -63,6 +64,7 @@ function ProductDetailPage() {
                 <ul className="product-detail-tech">{detail.technologies.map((tech) => <li key={tech}>{tech}</li>)}</ul>
             </section>
         </div>
+        <PackageBuilder product={detail} />
         <div id="chi-tiet-tab"><ProductTabs product={detail} tab={tab} onChange={selectTab} /></div>
         {related.length > 0 && <section className="home-section product-related"><div className="home-section__heading"><div><span className="home-section__eyebrow">CÙNG DANH MỤC</span><h2>Sản phẩm liên quan</h2></div><Link to="/products">Xem tất cả →</Link></div><div className="home-product-grid">{related.slice(0, 4).map((item) => <ProductCard product={item} key={item.id} />)}</div></section>}
     </main>

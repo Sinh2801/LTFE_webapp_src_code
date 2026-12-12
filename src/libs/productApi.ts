@@ -2,6 +2,7 @@ import { effectivePrice } from './format'
 import type { PaginatedResult, Product, ProductQuery } from './types'
 
 export const API_SERVER_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001'
+export const API_URL = API_SERVER_URL
 export const PRODUCTS_URL = `${API_SERVER_URL}/products`
 export const CHAT_URL = `${API_SERVER_URL}/chat`
 
