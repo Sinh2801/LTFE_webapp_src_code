@@ -204,8 +204,8 @@ export function CheckoutPage() {
                                 <li>Bảo hành {WARRANTY_DAYS} ngày kể từ ngày thanh toán</li>
                                 <li>Hướng dẫn cài đặt chi tiết và hỗ trợ kỹ thuật</li>
                             </ul>
-                            <p>
-                                <Link to="/chinh-sach#bao-hanh">Xem chính sách bảo hành</Link> ·{' '}
+                            <p className={"benefit-low-btn"}>
+                                <Link to="/chinh-sach#bao-hanh">Xem chính sách bảo hành</Link> {' '}
                                 <Link to="/chinh-sach#hoan-tien">Chính sách hoàn tiền</Link>
                             </p>
                         </section>
