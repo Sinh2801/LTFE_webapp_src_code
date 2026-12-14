@@ -38,7 +38,7 @@ function buildCatalogPrompt(): string {
             .map((p) => {
                 const price = (p.salePrice ?? p.price ?? 0).toLocaleString('vi-VN')
                 const techs = Array.isArray(p.technologies) ? p.technologies.join(', ') : ''
-                return `- [${p.code || p.id}] ${p.title} | Danh mục: ${p.category} | Giá: ${price}đ | Công nghệ: ${techs}`
+                return `- [${p.code || p.id}] ${p.title} | Danh mục: ${p.category} | Giá: ${price}đ | Công nghệ: ${techs} | Link: /products/${p.id}`
             })
             .join('\n')
 
@@ -52,8 +52,9 @@ const BASE_INSTRUCTION = `
 Bạn là trợ lý tư vấn bán hàng của sàn mã nguồn SourceCodeTST.
 Thông tin chung:
 - Chính sách: Mua 1 lần tải lại không giới hạn, bảo hành 30 ngày, có file README hướng dẫn cài đặt chi tiết.
-Quy tắc trả lời: Tiếng Việt tự nhiên, ngắn gọn, đi thẳng vào trọng tâm, chỉ tư vấn đúng các sản phẩm có trong danh sách của sàn.
-`
+Quy tắc trả lời:
+- Tiếng Việt tự nhiên, ngắn gọn, đi thẳng vào trọng tâm, chỉ tư vấn đúng các sản phẩm có trong danh sách của sàn.
+- Khi nhắc tới hoặc gợi ý bất kỳ sản phẩm nào, BẮT BUỘC chèn kèm link dẫn tới trang chi tiết của sản phẩm đó theo đúng định dạng Markdown: [Tên sản phẩm](/products/id) (ví dụ: [Amazonza Spa](/products/product-spa-demo)). Tuyệt đối không tự bịa ra đường dẫn khác.`
 
 app.post('/chat', async (req: Request, res: Response) => {
     try {
