@@ -124,6 +124,7 @@ function ProductsPage() {
     return (
         <main className="catalog-page">
             <div className="catalog-intro">
+                <span className="home-section__eyebrow">KHO MÃ NGUỒN</span>
                 <h1>Kho mã nguồn dành cho dự án của bạn</h1>
                 <p>Tìm, xem trước và chọn mã nguồn phù hợp theo lĩnh vực, công nghệ và ngân sách.</p>
             </div>

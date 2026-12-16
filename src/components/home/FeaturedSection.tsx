@@ -40,7 +40,7 @@ function HeroSlot({ product }: { product: Product }) {
 
 function BottomLeftSlot({ product }: { product: Product }) {
     return (
-        <div className="spotlight-slot spotlight-slot--bottom-left">
+        <Link to={`/products/${product.id}`} className="spotlight-slot spotlight-slot--bottom-left">
             <ProductImage product={product} className="spotlight-slot__bg spotlight-slot__bg--right" />
             <div className="spotlight-slot__overlay spotlight-slot__overlay--left"></div>
             <div className="spotlight-slot__badge spotlight-slot__badge--ai">
@@ -51,20 +51,20 @@ function BottomLeftSlot({ product }: { product: Product }) {
                 <p>{product.description}</p>
                 <div className="spotlight-slot__price spotlight-slot__price--yellow">Từ <strong>{formatPrice(product)}</strong></div>
             </div>
-        </div>
+        </Link>
     )
 }
 
 function SquareSlot({ product, position }: { product: Product; position: 1 | 2 }) {
     return (
-        <div className={`spotlight-slot spotlight-slot--square-${position}`}>
+        <Link to={`/products/${product.id}`} className={`spotlight-slot spotlight-slot--square-${position}`}>
             <ProductImage product={product} className="spotlight-slot__bg" />
             <div className="spotlight-slot__overlay spotlight-slot__overlay--square"></div>
             <div className="spotlight-slot__content">
                 <h3>{product.title}</h3>
                 <div className="spotlight-slot__price spotlight-slot__price--yellow">{formatPrice(product)}</div>
             </div>
-        </div>
+        </Link>
     )
 }
 

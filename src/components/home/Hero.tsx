@@ -100,9 +100,9 @@ function Hero() {
                             <span className="contact-badge">✓ Hỗ trợ kỹ thuật sau bàn giao</span>
                         </div>
                         <div className="home-hero__actions">
-                            <a className="home-button home-button--contact" href="/#tin-tuc">
+                            <Link className="home-button home-button--contact" to="/lien-he">
                                 Liên hệ tư vấn ngay <span aria-hidden="true">→</span>
-                            </a>
+                            </Link>
                         </div>
                     </div>
 

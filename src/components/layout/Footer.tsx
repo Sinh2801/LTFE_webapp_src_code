@@ -34,11 +34,12 @@ function Footer() {
                     <h3>Danh mục mã nguồn</h3>
                     <Link to="/products">Tất cả mã nguồn</Link>
                     <Link to="/products?category=website">Mã nguồn Website</Link>
-                    <Link to="/products?category=mobile-app">Ứng dụng di động</Link>
-                    <Link to="/products?category=desktop-app">Ứng dụng máy tính</Link>
+                    <Link to="/products?category=thuong-mai-dien-tu">Thương mại điện tử</Link>
+                    <Link to="/products?category=ung-dung-di-dong">Ứng dụng di động</Link>
+                    <Link to="/products?category=ung-dung-may-tinh">Ứng dụng máy tính</Link>
                     <Link to="/products?category=game">Mã nguồn Game</Link>
-                    <Link to="/products?category=ai-ml">AI & Machine Learning</Link>
-                    <Link to="/products?category=management">Quản trị & CRM</Link>
+                    <Link to="/products?category=ai-machine-learning">AI & Machine Learning</Link>
+                    <Link to="/products?category=phan-mem-quan-ly">Quản trị & CRM</Link>
                 </div>
 
                 <div className="footer-column">
@@ -52,9 +53,9 @@ function Footer() {
 
                 <div className="footer-column">
                     <h3>Quy trình & Hỗ trợ</h3>
-                    <a href="/#how-it-works">Mua trong 3 bước</a>
-                    <a href="/#danh-gia">Đánh giá khách hàng</a>
-                    <a href="/#tin-tuc">Góc công nghệ</a>
+                    <Link to="/#how-it-works">Mua trong 3 bước</Link>
+                    <Link to="/#danh-gia">Đánh giá khách hàng</Link>
+                    <Link to="/#tin-tuc">Góc công nghệ</Link>
                     <Link to="/chinh-sach#mua-va-tai">Mua một lần, tải nhiều lần</Link>
                     <Link to="/chinh-sach#bao-hanh">Chính sách bảo hành</Link>
                     <Link to="/chinh-sach#huong-dan-cai-dat">Hướng dẫn cài đặt</Link>
@@ -91,9 +92,9 @@ function Footer() {
                 <div className="footer-bottom-content">
                     <span>© 2026 SourceCodeTST. Toàn bộ bản quyền được bảo lưu.</span>
                     <div className="footer-bottom-links">
-                        <span>Bảo mật thông tin</span>
+                        <Link to="/chinh-sach#mua-va-tai">Bảo mật thông tin</Link>
                         <span>•</span>
-                        <span>Điều khoản dịch vụ</span>
+                        <Link to="/chinh-sach#giay-phep">Điều khoản dịch vụ</Link>
                         <span>•</span>
                         <Link to="/chinh-sach#hoan-tien">Chính sách hoàn tiền</Link>
                     </div>
